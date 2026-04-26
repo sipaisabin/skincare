@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow Guide — Your Skincare Companion By Sabin Sipai</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --blush: #F2C4B0;
+    --blush-light: #FBE8DF;
+    --blush-dark: #C97D5E;
+    --sage: #9BAF9A;
+    --sage-light: #E8F0E7;
+    --sage-dark: #4E6B4D;
+    --text-dark: #2C2418;
+    --text-mid: #6B5B47;
+    --text-soft: #A89880;
+    --gold: #C9A96E;
+    --gold-light: #F7EDD8;
+    --border: rgba(44, 36, 24, 0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--warm-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, var(--blush-light) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, var(--sage-light) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.5rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    max-width: 700px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--blush-dark);
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    max-width: 480px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--text-dark);
+    color: var(--warm-white);
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(44,36,24,0.15); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-soft);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--text-soft), transparent);
+  }
+
+  @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  /* SECTION WRAPPER */
+  section { padding: 6rem 2rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blush-dark);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--text-mid);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 520px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ROUTINE STEPS */
+  .routine-section { background: var(--warm-white); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .step-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s;
+  }
+
+  .step-card:hover { transform: translateY(-4px); }
+
+  .step-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--border);
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    line-height: 1;
+  }
+
+  .step-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .step-icon.blush { background: var(--blush-light); }
+  .step-icon.sage { background: var(--sage-light); }
+  .step-icon.gold { background: var(--gold-light); }
+
+  .step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+  }
+
+  .step-card p { font-size: 0.9rem; color: var(--text-mid); font-weight: 300; }
+
+  .step-time {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    background: var(--warm-white);
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+
+  /* SKIN TYPE QUIZ */
+  .quiz-section { background: var(--cream); }
+
+  .quiz-box {
+    background: var(--warm-white);
+    border-radius: 28px;
+    padding: 3rem;
+    max-width: 720px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+  }
+
+  .quiz-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .quiz-option {
+    background: var(--cream);
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    padding: 1.2rem 1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .quiz-option:hover { border-color: var(--blush); background: var(--blush-light); }
+  .quiz-option.selected { border-color: var(--blush-dark); background: var(--blush-light); }
+
+  .quiz-option .opt-icon { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
+  .quiz-option .opt-label { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); display: block; margin-bottom: 0.25rem; }
+  .quiz-option .opt-desc { font-size: 0.8rem; color: var(--text-mid); font-weight: 300; }
+
+  .quiz-progress {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .quiz-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: all 0.3s;
+  }
+
+  .quiz-dot.active { background: var(--blush-dark); width: 20px; border-radius: 10px; }
+
+  .quiz-nav {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: var(--text-dark);
+    color: var(--warm-white);
+    border: none;
+    border-radius: 100px;
+    padding: 0.85rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary:hover { background: var(--blush-dark); transform: translateY(-1px); }
+  .btn-primary:disabled { background: var(--border); cursor: not-allowed; transform: none; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-mid);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: 0.85rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--text-dark); color: var(--text-dark); }
+
+  /* RESULTS */
+  .result-box { display: none; }
+  .result-box.visible { display: block; }
+
+  .result-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .result-tag {
+    display: inline-block;
+    background: var(--blush-light);
+    color: var(--blush-dark);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  .result-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+
+  .result-header p { color: var(--text-mid); font-size: 0.95rem; font-weight: 300; max-width: 480px; margin: 0 auto; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .product-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 1.4rem 1.2rem;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .product-card:hover { border-color: var(--blush); transform: translateY(-3px); }
+
+  .product-step {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 0.4rem;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 0.35rem;
+  }
+
+  .product-brand {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin-bottom: 0.75rem;
+    font-weight: 300;
+  }
+
+  .product-note {
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .price-tag {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--sage-dark);
+    background: var(--sage-light);
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+  }
+
+  .tips-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .tips-list li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    color: var(--text-mid);
+  }
+
+  .tips-list li::before {
+    content: '→';
+    color: var(--blush-dark);
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  .retry-btn {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    padding: 0;
+  }
+
+  .retry-btn:hover { color: var(--text-dark); }
+
+  /* INGREDIENTS SECTION */
+  .ingredients-section { background: var(--text-dark); color: var(--warm-white); }
+
+  .ingredients-section .section-label { color: var(--gold); }
+  .ingredients-section .section-title { color: var(--warm-white); }
+  .ingredients-section .section-sub { color: rgba(255,255,255,0.55); }
+
+  .ing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .ing-card {
+    background: var(--text-dark);
+    padding: 2rem 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .ing-card:hover { background: rgba(255,255,255,0.05); }
+
+  .ing-badge {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+
+  .badge-hydrate { background: rgba(159, 225, 203, 0.15); color: #5DCAA5; }
+  .badge-protect { background: rgba(249, 199, 117, 0.15); color: #FAC775; }
+  .badge-treat { background: rgba(242, 148, 120, 0.15); color: #F09595; }
+  .badge-exfoliate { background: rgba(175, 169, 236, 0.15); color: #AFA9EC; }
+
+  .ing-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    color: var(--warm-white);
+  }
+
+  .ing-card p { font-size: 0.85rem; color: rgba(255,255,255,0.5); font-weight: 300; line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  footer p { font-size: 0.85rem; color: var(--text-soft); }
+
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+  }
+
+  /* GOAL TABS */
+  .goal-tab {
+    background: var(--warm-white);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: 0.6rem 1.3rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .goal-tab:hover { border-color: var(--blush); color: var(--blush-dark); background: var(--blush-light); }
+  .goal-tab.active { background: var(--text-dark); color: var(--warm-white); border-color: var(--text-dark); font-weight: 500; }
+
+  /* TIER LEGEND */
+  .tier-legend {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.85rem;
+    border-radius: 100px;
+  }
+
+  /* INGREDIENT TIER CARD */
+  .ing-tier-card {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .ing-tier-card:hover { transform: translateY(-2px); }
+
+  .tier-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.4rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .tier-badge {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .tier1 .tier-header { background: rgba(44,36,24,0.06); }
+  .tier1 .tier-badge { background: var(--text-dark); color: var(--warm-white); }
+  .tier2 .tier-header { background: rgba(201,125,94,0.08); }
+  .tier2 .tier-badge { background: var(--blush-dark); color: var(--warm-white); }
+  .tier3 .tier-header { background: rgba(78,107,77,0.07); }
+  .tier3 .tier-badge { background: var(--sage-dark); color: var(--warm-white); }
+  .tier4 .tier-header { background: rgba(201,169,110,0.1); }
+  .tier4 .tier-badge { background: var(--gold); color: var(--text-dark); }
+
+  .tier-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-soft); }
+  .tier-names { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 400; color: var(--text-dark); flex: 1; }
+  .tier-toggle { font-size: 0.8rem; color: var(--text-soft); margin-left: auto; transition: transform 0.25s; }
+  .tier-toggle.open { transform: rotate(180deg); }
+
+  .tier-body { display: none; padding: 0 1.4rem 1.2rem; }
+  .tier-body.open { display: block; }
+
+  .ing-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5rem 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+    align-items: start;
+  }
+  .ing-item:last-child { border-bottom: none; }
+  .ing-item-name { font-weight: 500; color: var(--text-dark); }
+  .ing-item-how { color: var(--text-mid); font-weight: 300; font-size: 0.83rem; }
+  .ing-item-products { color: var(--text-soft); font-size: 0.78rem; font-style: italic; }
+
+  @media (max-width: 640px) {
+    .ing-item { grid-template-columns: 1fr; }
+    .quiz-options { grid-template-columns: 1fr; }
+  }
+
+  /* GOAL TIPS */
+  #goal-tips li {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    font-size: 0.88rem; color: var(--text-mid);
+  }
+  #goal-tips li::before { content: '→'; color: var(--blush-dark); font-weight: 500; flex-shrink: 0; margin-top: 0.05rem; }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ENCYCLOPEDIA */
+  .enc-filter {
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: 0.45rem 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .enc-filter:hover { border-color: var(--blush); color: var(--blush-dark); }
+  .enc-filter.active { background: var(--text-dark); color: var(--warm-white); border-color: var(--text-dark); }
+
+  .enc-card {
+    background: var(--cream);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    padding: 1.3rem 1.2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .enc-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(44,36,24,0.07); }
+  .enc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+  .enc-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 400; color: var(--text-dark); }
+  .enc-aka { font-size: 0.72rem; color: var(--text-soft); margin-top: 0.1rem; }
+  .enc-cat { flex-shrink: 0; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.22rem 0.6rem; border-radius: 100px; }
+  .enc-what { font-size: 0.84rem; color: var(--text-mid); font-weight: 300; line-height: 1.65; }
+  .enc-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .enc-tag { font-size: 0.68rem; padding: 0.18rem 0.55rem; border-radius: 100px; background: var(--warm-white); color: var(--text-soft); border: 1px solid var(--border); }
+  .enc-tip { font-size: 0.75rem; color: var(--text-soft); border-top: 1px solid var(--border); padding-top: 0.55rem; display: flex; gap: 0.4rem; }
+  .enc-tip-label { font-weight: 500; color: var(--text-dark); white-space: nowrap; }
+
+  .c-Exfoliant { background:#FBE8DF; color:#C97D5E; }
+  .c-Antioxidant { background:#F7EDD8; color:#956E20; }
+  .c-Retinoid { background:#EEEDFE; color:#534AB7; }
+  .c-Hydrator { background:#E6F1FB; color:#185FA5; }
+  .c-Brightener { background:#E8F0E7; color:#4E6B4D; }
+  .c-Peptide { background:#FBEAF0; color:#993556; }
+  .c-Barrier { background:#E1F5EE; color:#0F6E56; }
+  .c-Soothing { background:#EAF3DE; color:#3B6D11; }
+  .c-Oil-Control { background:#FAEEDA; color:#854F0B; }
+  .c-SPF { background:#FCF0F0; color:#A32D2D; }
+  .c-Oil { background:#FAF7F2; color:#6B5B47; border:1px solid rgba(44,36,24,0.1); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav style="position:sticky;top:0;z-index:100;background:rgba(255,253,249,0.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;">
+  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px;">
+    <span style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--text-dark);">✦ Glow Guide</span>
+    <div style="display:flex;gap:0.25rem;overflow-x:auto;scrollbar-width:none;">
+      <a href="#routine" style="white-space:nowrap;text-decoration:none;font-size:0.8rem;color:var(--text-mid);padding:0.4rem 0.9rem;border-radius:100px;transition:all 0.2s;" onmouseover="this.style.background='var(--blush-light)';this.style.color='var(--blush-dark)'" onmouseout="this.style.background='transparent';this.style.color='var(--text-mid)'">Routine Basics</a>
+      <a href="#quiz" style="white-space:nowrap;text-decoration:none;font-size:0.8rem;color:var(--text-mid);padding:0.4rem 0.9rem;border-radius:100px;transition:all 0.2s;" onmouseover="this.style.background='var(--blush-light)';this.style.color='var(--blush-dark)'" onmouseout="this.style.background='transparent';this.style.color='var(--text-mid)'">Skin Quiz</a>
+      <a href="#skin-goals" style="white-space:nowrap;text-decoration:none;font-size:0.8rem;color:var(--text-mid);padding:0.4rem 0.9rem;border-radius:100px;transition:all 0.2s;" onmouseover="this.style.background='var(--blush-light)';this.style.color='var(--blush-dark)'" onmouseout="this.style.background='transparent';this.style.color='var(--text-mid)'">Skin Goals</a>
+      <a href="#ingredients" style="white-space:nowrap;text-decoration:none;font-size:0.8rem;color:var(--text-mid);padding:0.4rem 0.9rem;border-radius:100px;transition:all 0.2s;" onmouseover="this.style.background='var(--blush-light)';this.style.color='var(--blush-dark)'" onmouseout="this.style.background='transparent';this.style.color='var(--text-mid)'">Ingredients</a>
+    </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✦ Your Skin. Your Ritual.</div>
+  <h1>Build a routine your<br><em>skin will love</em></h1>
+  <p>Discover the science of healthy skin — from the basics of cleansing to targeted treatments, tailored for your unique skin type.</p>
+  <a href="#quiz" class="hero-cta">Find Your Routine →</a>
+  <div class="scroll-hint">Scroll</div>
+</div>
+
+<!-- ROUTINE STEPS -->
+<section class="routine-section" id="routine">
+  <div class="container">
+    <div class="section-label">The Essentials</div>
+    <h2 class="section-title">Every great routine<br>starts with three steps</h2>
+    <p class="section-sub">Whether you're a beginner or a skincare enthusiast, these pillars form the foundation of glowing, healthy skin.</p>
+
+    <div class="steps-grid">
+      <div class="step-card fade-in">
+        <div class="step-number">01</div>
+        <div class="step-icon blush">🧼</div>
+        <h3>Cleanse</h3>
+        <p>Remove dirt, oil, SPF, and pollutants that accumulate throughout the day. Cleansing preps your skin to absorb everything that follows — so never skip it.</p>
+        <span class="step-time">AM + PM · 60 sec</span>
+      </div>
+
+      <div class="step-card fade-in">
+        <div class="step-number">02</div>
+        <div class="step-icon sage">💧</div>
+        <h3>Treat</h3>
+        <p>Serums and targeted treatments deliver active ingredients deep into skin. This is where you address specific concerns — acne, hyperpigmentation, aging, or dehydration.</p>
+        <span class="step-time">AM or PM · 2–3 min</span>
+      </div>
+
+      <div class="step-card fade-in">
+        <div class="step-number">03</div>
+        <div class="step-icon gold">☀️</div>
+        <h3>Protect & Moisturize</h3>
+        <p>Lock in hydration with a moisturizer, then shield skin with SPF in the morning. This final step seals everything in and protects against environmental damage.</p>
+        <span class="step-time">AM (SPF) + PM · 1 min</span>
+      </div>
+
+      <div class="step-card fade-in">
+        <div class="step-number">04</div>
+        <div class="step-icon blush">✨</div>
+        <h3>Exfoliate (Weekly)</h3>
+        <p>Slough off dead skin cells 1–2 times a week to brighten complexion and help products penetrate better. Choose chemical (AHAs/BHAs) or physical exfoliants.</p>
+        <span class="step-time">1–2x / week · 5 min</span>
+      </div>
+
+      <div class="step-card fade-in">
+        <div class="step-number">05</div>
+        <div class="step-icon sage">🌿</div>
+        <h3>Tone (Optional)</h3>
+        <p>Toners balance your skin's pH after cleansing and can deliver an extra hit of hydration or active ingredients. Modern toners are gentle, hydrating, and effective.</p>
+        <span class="step-time">AM + PM · 30 sec</span>
+      </div>
+
+      <div class="step-card fade-in">
+        <div class="step-number">06</div>
+        <div class="step-icon gold">🌙</div>
+        <h3>Night Repair</h3>
+        <p>Overnight, skin enters repair mode. Rich night creams, facial oils, or sleeping masks help accelerate this process, leaving skin soft and rejuvenated by morning.</p>
+        <span class="step-time">PM only · 2 min</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="container">
+    <div class="section-label" style="text-align:center;">Skin Type Finder</div>
+    <h2 class="section-title" style="text-align:center;">What does your skin<br>need most?</h2>
+    <p class="section-sub" style="text-align:center; margin: 0 auto 3rem;">Answer 3 quick questions and we'll recommend a personalized routine with specific products.</p>
+
+    <div class="quiz-box">
+      <div id="quiz-form">
+        <div class="quiz-progress" id="quiz-progress">
+          <div class="quiz-dot active" id="dot-0"></div>
+          <div class="quiz-dot" id="dot-1"></div>
+          <div class="quiz-dot" id="dot-2"></div>
+        </div>
+
+        <div id="q0" class="quiz-step">
+          <p class="quiz-question">How does your skin feel by midday?</p>
+          <div class="quiz-options">
+            <button class="quiz-option" data-q="0" data-val="oily" onclick="selectOption(this)">
+              <span class="opt-icon">🫧</span>
+              <span class="opt-label">Shiny & oily</span>
+              <span class="opt-desc">My T-zone or whole face looks greasy</span>
+            </button>
+            <button class="quiz-option" data-q="0" data-val="dry" onclick="selectOption(this)">
+              <span class="opt-icon">🌵</span>
+              <span class="opt-label">Tight & dry</span>
+              <span class="opt-desc">Feels parched, sometimes flaky</span>
+            </button>
+            <button class="quiz-option" data-q="0" data-val="combination" onclick="selectOption(this)">
+              <span class="opt-icon">☯️</span>
+              <span class="opt-label">Mixed — oily T-zone, dry cheeks</span>
+              <span class="opt-desc">Two different zones, two different needs</span>
+            </button>
+            <button class="quiz-option" data-q="0" data-val="normal" onclick="selectOption(this)">
+              <span class="opt-icon">🌸</span>
+              <span class="opt-label">Just fine, balanced</span>
+              <span class="opt-desc">Not too oily, not too dry</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="q1" class="quiz-step" style="display:none;">
+          <p class="quiz-question">What's your biggest skin concern?</p>
+          <div class="quiz-options">
+            <button class="quiz-option" data-q="1" data-val="acne" onclick="selectOption(this)">
+              <span class="opt-icon">🔴</span>
+              <span class="opt-label">Breakouts & acne</span>
+              <span class="opt-desc">Pimples, blackheads, congestion</span>
+            </button>
+            <button class="quiz-option" data-q="1" data-val="aging" onclick="selectOption(this)">
+              <span class="opt-icon">⏳</span>
+              <span class="opt-label">Fine lines & aging</span>
+              <span class="opt-desc">Loss of firmness, wrinkles</span>
+            </button>
+            <button class="quiz-option" data-q="1" data-val="glow" onclick="selectOption(this)">
+              <span class="opt-icon">✨</span>
+              <span class="opt-label">Dullness & uneven tone</span>
+              <span class="opt-desc">Dark spots, hyperpigmentation</span>
+            </button>
+            <button class="quiz-option" data-q="1" data-val="sensitive" onclick="selectOption(this)">
+              <span class="opt-icon">🌿</span>
+              <span class="opt-label">Sensitivity & redness</span>
+              <span class="opt-desc">Reactive skin, easily irritated</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="q2" class="quiz-step" style="display:none;">
+          <p class="quiz-question">How much time do you want to spend?</p>
+          <div class="quiz-options">
+            <button class="quiz-option" data-q="2" data-val="minimal" onclick="selectOption(this)">
+              <span class="opt-icon">⚡</span>
+              <span class="opt-label">Minimal — 3 steps max</span>
+              <span class="opt-desc">I want effective, quick results</span>
+            </button>
+            <button class="quiz-option" data-q="2" data-val="moderate" onclick="selectOption(this)">
+              <span class="opt-icon">🎯</span>
+              <span class="opt-label">Moderate — 5–6 steps</span>
+              <span class="opt-desc">Committed but not obsessive</span>
+            </button>
+            <button class="quiz-option" data-q="2" data-val="full" onclick="selectOption(this)">
+              <span class="opt-icon">🌟</span>
+              <span class="opt-label">Full routine — all the steps</span>
+              <span class="opt-desc">Skincare is my self-care ritual</span>
+            </button>
+            <button class="quiz-option" data-q="2" data-val="minimal" onclick="selectOption(this)">
+              <span class="opt-icon">💸</span>
+              <span class="opt-label">Budget-friendly options</span>
+              <span class="opt-desc">Great results without overspending</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn-secondary" id="btn-back" onclick="prevQ()" style="display:none;">← Back</button>
+          <button class="btn-primary" id="btn-next" onclick="nextQ()" disabled>Continue →</button>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="result-box" class="result-box">
+        <div class="result-header">
+          <div class="result-tag" id="result-tag">Oily Skin</div>
+          <h2 id="result-title">Your Personalized Routine</h2>
+          <p id="result-desc">Based on your answers, here's what your skin needs most.</p>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+        <ul class="tips-list" id="tips-list"></ul>
+        <button class="retry-btn" onclick="resetQuiz()">← Retake the quiz</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKIN GOALS -->
+<section id="skin-goals" style="background:var(--cream);padding:6rem 2rem;">
+<div class="container">
+  <div class="section-label" style="text-align:center;">Targeted Treatments</div>
+  <h2 class="section-title" style="text-align:center;">Choose your skin goal</h2>
+  <p class="section-sub" style="text-align:center;margin:0 auto 3rem;">Every concern has a hierarchy of ingredients — from the most evidence-backed actives down to supportive boosters. Click a goal to explore the full tiered breakdown.</p>
+
+  <!-- Goal Tabs -->
+  <div style="display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;margin-bottom:3rem;" id="goal-tabs">
+    <button class="goal-tab active" data-goal="brightening" onclick="switchGoal(this,'brightening')">✨ Skin Brightening</button>
+    <button class="goal-tab" data-goal="acne-scars" onclick="switchGoal(this,'acne-scars')">🔴 Acne Scar Fading</button>
+    <button class="goal-tab" data-goal="pores" onclick="switchGoal(this,'pores')">🫧 Reduce Pores</button>
+    <button class="goal-tab" data-goal="slow-aging" onclick="switchGoal(this,'slow-aging')">🛡️ Slow Aging</button>
+    <button class="goal-tab" data-goal="reverse-aging" onclick="switchGoal(this,'reverse-aging')">⏪ Reverse Aging</button>
+    <button class="goal-tab" data-goal="fine-lines" onclick="switchGoal(this,'fine-lines')">〰️ Fine Lines</button>
+  </div>
+
+  <!-- Goal Content Panel -->
+  <div id="goal-panel" style="background:var(--warm-white);border-radius:28px;padding:2.5rem;border:1px solid var(--border);">
+
+    <div id="goal-header" style="margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid var(--border);">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <div id="goal-tag" style="display:inline-block;font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;padding:0.35rem 1rem;border-radius:100px;margin-bottom:0.75rem;background:var(--blush-light);color:var(--blush-dark);">Skin Brightening</div>
+          <h3 id="goal-title" style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:400;margin-bottom:0.5rem;"></h3>
+          <p id="goal-desc" style="color:var(--text-mid);font-size:0.95rem;font-weight:300;max-width:600px;"></p>
+        </div>
+        <div id="goal-timeline" style="text-align:right;flex-shrink:0;">
+          <div style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-soft);margin-bottom:0.25rem;">Results timeline</div>
+          <div id="goal-time" style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--blush-dark);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier Legend -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:2rem;align-items:center;">
+      <span style="font-size:0.8rem;color:var(--text-soft);font-weight:400;">Ingredient tiers:</span>
+      <span class="tier-legend" style="background:#2C2418;color:#FFFDF9;">Tier 1 — Gold Standard</span>
+      <span class="tier-legend" style="background:var(--blush-dark);color:#FFFDF9;">Tier 2 — High Efficacy</span>
+      <span class="tier-legend" style="background:var(--sage-dark);color:#FFFDF9;">Tier 3 — Supportive</span>
+      <span class="tier-legend" style="background:var(--gold);color:#2C2418;">Tier 4 — Booster</span>
+    </div>
+
+    <div id="goal-ingredients" style="display:flex;flex-direction:column;gap:1rem;"></div>
+
+    <div style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);">
+      <div style="font-size:0.75rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-soft);margin-bottom:1rem;">Pro tips for this goal</div>
+      <ul id="goal-tips" style="list-style:none;display:flex;flex-direction:column;gap:0.65rem;"></ul>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- INGREDIENTS ENCYCLOPEDIA -->
+<section id="ingredients" style="background:var(--warm-white);padding:6rem 2rem;">
+<div class="container">
+  <div class="section-label" style="text-align:center;">Complete Reference</div>
+  <h2 class="section-title" style="text-align:center;">Ingredient Encyclopedia</h2>
+  <p class="section-sub" style="text-align:center;margin:0 auto 3rem;">Every significant skincare ingredient — what it does, who it's for, and how to use it. Search or filter by category.</p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-bottom:1.5rem;">
+    <button class="enc-filter active" data-cat="all" onclick="filterEnc(this,'all')">All</button>
+    <button class="enc-filter" data-cat="Exfoliant" onclick="filterEnc(this,'Exfoliant')">Exfoliants</button>
+    <button class="enc-filter" data-cat="Antioxidant" onclick="filterEnc(this,'Antioxidant')">Antioxidants</button>
+    <button class="enc-filter" data-cat="Retinoid" onclick="filterEnc(this,'Retinoid')">Retinoids</button>
+    <button class="enc-filter" data-cat="Hydrator" onclick="filterEnc(this,'Hydrator')">Hydrators</button>
+    <button class="enc-filter" data-cat="Brightener" onclick="filterEnc(this,'Brightener')">Brighteners</button>
+    <button class="enc-filter" data-cat="Peptide" onclick="filterEnc(this,'Peptide')">Peptides</button>
+    <button class="enc-filter" data-cat="Barrier" onclick="filterEnc(this,'Barrier')">Barrier</button>
+    <button class="enc-filter" data-cat="Soothing" onclick="filterEnc(this,'Soothing')">Soothing</button>
+    <button class="enc-filter" data-cat="Oil Control" onclick="filterEnc(this,'Oil Control')">Oil Control</button>
+    <button class="enc-filter" data-cat="SPF" onclick="filterEnc(this,'SPF')">SPF Filters</button>
+    <button class="enc-filter" data-cat="Oil" onclick="filterEnc(this,'Oil')">Facial Oils</button>
+  </div>
+
+  <div style="position:relative;margin-bottom:0.75rem;">
+    <input type="text" id="enc-search" placeholder="Search any ingredient..." oninput="searchEnc(this.value)" style="width:100%;padding:0.8rem 1rem 0.8rem 2.6rem;border-radius:100px;border:1.5px solid var(--border);background:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text-dark);outline:none;transition:border-color 0.2s;">
+    <span style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);pointer-events:none;">🔍</span>
+  </div>
+  <div id="enc-count" style="font-size:0.78rem;color:var(--text-soft);margin-bottom:2rem;text-align:right;"></div>
+
+  <div id="enc-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;"></div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Created By Sabin Sipai</div>
+  <p>Educational skincare guidance for all skin types.<br>Always patch-test new products and consult a dermatologist for specific skin conditions.</p>
+</footer>
+
+<script>
+  const answers = { 0: null, 1: null, 2: null };
+  let currentQ = 0;
+
+  function selectOption(el) {
+    const q = el.dataset.q;
+    document.querySelectorAll(`.quiz-option[data-q="${q}"]`).forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    answers[q] = el.dataset.val;
+    document.getElementById('btn-next').disabled = false;
+  }
+
+  function nextQ() {
+    if (answers[currentQ] === null) return;
+    document.getElementById(`q${currentQ}`).style.display = 'none';
+    currentQ++;
+    if (currentQ < 3) {
+      document.getElementById(`q${currentQ}`).style.display = 'block';
+      updateProgress();
+      document.getElementById('btn-back').style.display = 'inline-block';
+      document.getElementById('btn-next').disabled = true;
+      if (answers[currentQ] !== null) document.getElementById('btn-next').disabled = false;
+    } else {
+      showResults();
+    }
+    if (currentQ === 2) document.getElementById('btn-next').textContent = 'See My Results ✦';
+  }
+
+  function prevQ() {
+    document.getElementById(`q${currentQ}`).style.display = 'none';
+    currentQ--;
+    document.getElementById(`q${currentQ}`).style.display = 'block';
+    updateProgress();
+    document.getElementById('btn-next').disabled = false;
+    document.getElementById('btn-next').textContent = 'Continue →';
+    if (currentQ === 0) document.getElementById('btn-back').style.display = 'none';
+  }
+
+  function updateProgress() {
+    document.querySelectorAll('.quiz-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === currentQ);
+    });
+  }
+
+  const routineData = {
+    oily: {
+      acne: {
+        tag: 'Oily & Acne-Prone',
+        title: 'Clear Skin Routine',
+        desc: 'Focus on gentle cleansing, unclogging pores, and keeping oil production balanced without stripping skin.',
+        products: [
+          { step: 'Cleanser', name: 'Foaming Gel Cleanser', brand: 'CeraVe', note: 'Gentle foaming formula with ceramides and hyaluronic acid. Cleanses without stripping.', price: '$14' },
+          { step: 'Toner', name: '2% BHA Liquid', brand: 'Paula\'s Choice', note: 'Salicylic acid unclogs pores, removes blackheads, and reduces blemishes.', price: '$34' },
+          { step: 'Treatment', name: 'Niacinamide 10% Serum', brand: 'The Ordinary', note: 'Minimizes pores, controls sebum, and reduces redness without over-drying.', price: '$7' },
+          { step: 'Moisturizer', name: 'Oil-Free Hydrating Gel', brand: 'Neutrogena', note: 'Lightweight, non-comedogenic formula that hydrates without clogging pores.', price: '$12' },
+          { step: 'SPF (AM)', name: 'Mineral SPF 40 Fluid', brand: 'EltaMD', note: 'Matte finish, suitable for oily skin. Broad-spectrum UVA/UVB protection.', price: '$41' },
+        ],
+        tips: ['Use a clay mask 1–2x per week to absorb excess oil', 'Avoid touching your face throughout the day', 'Change pillowcases every 2–3 days', 'Don\'t over-cleanse — this triggers more oil production']
+      },
+      aging: {
+        tag: 'Oily & Anti-Aging',
+        title: 'Balanced Glow Routine',
+        desc: 'Control oil while incorporating anti-aging actives — the key is lightweight formulas that don\'t clog pores.',
+        products: [
+          { step: 'Cleanser', name: 'Salicylic Acid Cleanser', brand: 'La Roche-Posay', note: 'Removes excess oil and gently exfoliates while maintaining skin balance.', price: '$18' },
+          { step: 'Serum (AM)', name: 'Vitamin C 15% Serum', brand: 'Skinceuticals', note: 'Antioxidant protection, brightens and firms. Apply before SPF for synergy.', price: '$60' },
+          { step: 'Treatment (PM)', name: 'Retinol 0.5%', brand: 'RoC', note: 'Boosts collagen, smooths texture, reduces fine lines. Start 2x per week.', price: '$22' },
+          { step: 'Moisturizer', name: 'Lightweight Hyaluronic Cream', brand: 'The INKEY List', note: 'Oil-free hydration with hyaluronic acid — plumps without heaviness.', price: '$15' },
+          { step: 'SPF (AM)', name: 'UV Defense SPF 50 Fluid', brand: 'Kiehl\'s', note: 'Weightless, matte-finish protection. Essential with retinol use.', price: '$38' },
+        ],
+        tips: ['Retinol users must wear SPF every morning', 'Introduce retinol slowly — 2x per week, then build up', 'Avoid using Vitamin C and retinol on the same night', 'Blotting papers are your best friend during the day']
+      },
+      glow: {
+        tag: 'Oily & Dull Skin',
+        title: 'Brightening Routine',
+        desc: 'Chemical exfoliation and antioxidants will transform congested, dull skin into a radiant, even complexion.',
+        products: [
+          { step: 'Cleanser', name: 'Glycolic Acid Exfoliating Cleanser', brand: 'Neutrogena', note: 'Daily dose of AHA to brighten and refine texture from the very first step.', price: '$9' },
+          { step: 'Toner', name: 'Glycolic 7% Toning Solution', brand: 'The Ordinary', note: 'Exfoliates surface cells to reveal fresher, brighter skin underneath.', price: '$10' },
+          { step: 'Serum', name: 'Alpha Arbutin 2%', brand: 'The Ordinary', note: 'Fades dark spots and hyperpigmentation without irritation.', price: '$9' },
+          { step: 'Moisturizer', name: 'Brightening Gel-Cream', brand: 'Ole Henriksen', note: 'AHA-infused lightweight moisturizer that boosts radiance overnight.', price: '$42' },
+          { step: 'SPF (AM)', name: 'Invisible Fluid SPF 50+', brand: 'Bioderma', note: 'Essential protection — UV rays are the #1 cause of dark spots.', price: '$24' },
+        ],
+        tips: ['Never skip SPF when using AHAs — they increase sun sensitivity', 'Hydrate well even with oily skin — dehydration worsens texture', 'Add a Vitamin C serum in the morning for added brightening', 'Consistency is key — results take 4–8 weeks']
+      },
+      sensitive: {
+        tag: 'Oily & Sensitive',
+        title: 'Calm & Balance Routine',
+        desc: 'Soothe inflammation while keeping oil in check with gentle, non-irritating formulas.',
+        products: [
+          { step: 'Cleanser', name: 'Micellar Water + Gel Cleanser', brand: 'Bioderma', note: 'Two-step gentle cleanse. Micellar water first, then gel to remove excess oil.', price: '$16' },
+          { step: 'Toner', name: 'Centella Calming Toner', brand: 'COSRX', note: 'Centella asiatica and niacinamide to calm redness and rebalance skin.', price: '$18' },
+          { step: 'Serum', name: 'Niacinamide + Zinc Serum', brand: 'The INKEY List', note: 'Controls oil, minimizes pores, and reduces visible redness.', price: '$13' },
+          { step: 'Moisturizer', name: 'Barrier Repair Fluid', brand: 'First Aid Beauty', note: 'Ceramides and oat extract repair the skin barrier without heaviness.', price: '$32' },
+          { step: 'SPF (AM)', name: 'Mineral SPF 50 for Sensitive', brand: 'EltaMD UV Pure', note: 'Physical/mineral formula — gentler on reactive skin than chemical filters.', price: '$37' },
+        ],
+        tips: ['Patch test every new product on your inner arm first', 'Avoid fragrance, alcohol, and essential oils in products', 'Introduce one new product at a time, 2 weeks apart', 'Look for "fragrance-free" not just "unscented" labels']
+      },
+    },
+    dry: {
+      acne: {
+        tag: 'Dry & Acne-Prone',
+        title: 'Hydrating Clear Skin Routine',
+        desc: 'Dry skin can still break out — balance moisture restoration with gentle, non-comedogenic acne fighters.',
+        products: [
+          { step: 'Cleanser', name: 'Hydrating Cream Cleanser', brand: 'CeraVe', note: 'Creamy formula that cleanses without stripping. Contains ceramides and HA.', price: '$16' },
+          { step: 'Toner', name: 'Lactic Acid 5% Toner', brand: 'Paula\'s Choice', note: 'Gentler than salicylic for dry skin — exfoliates while retaining moisture.', price: '$26' },
+          { step: 'Serum', name: 'Niacinamide + Hyaluronic Serum', brand: 'Ordinary', note: 'Addresses breakouts while intensely hydrating dry, compromised skin.', price: '$12' },
+          { step: 'Moisturizer', name: 'AM/PM Moisturizing Cream', brand: 'CeraVe', note: 'Rich yet non-comedogenic. Restores the skin barrier for dry, acne-prone types.', price: '$19' },
+          { step: 'SPF (AM)', name: 'Hydrating Tinted SPF 46', brand: 'EltaMD', note: 'SPF + hydration in one. Hyaluronic acid and zinc oxide in a creamy base.', price: '$39' },
+        ],
+        tips: ['Always moisturize even with acne — dehydrated skin overproduces oil', 'Use cream-based, hydrating formulas instead of foamy gels', 'Spot treat rather than blanket-applying harsh actives', 'Avoid alcohol-based toners — they\'ll dry you out further']
+      },
+      aging: {
+        tag: 'Dry & Anti-Aging',
+        title: 'Rich Repair Routine',
+        desc: 'Dry skin needs deep hydration and rich actives to plump fine lines and restore a youthful, dewy glow.',
+        products: [
+          { step: 'Cleanser', name: 'Balm-to-Milk Cleanser', brand: 'Kiehl\'s', note: 'Oil-based formula that melts makeup, nourishes dry skin, and leaves a soft feel.', price: '$28' },
+          { step: 'Serum (AM)', name: 'Vitamin C + Ferulic Serum', brand: 'SkinCeuticals CE Ferulic', note: 'Antioxidant powerhouse for brightening, firming, and free-radical defense.', price: '$186' },
+          { step: 'Treatment (PM)', name: 'Granactive Retinoid 2%', brand: 'The Ordinary', note: 'Gentler retinoid form — ideal for dry skin starting out with vitamin A.', price: '$14' },
+          { step: 'Moisturizer (AM)', name: 'Moisture Surge SPF 25', brand: 'Clinique', note: 'Hyaluronic acid-rich hydration with SPF. Perfect streamlined daytime step.', price: '$40' },
+          { step: 'Night Cream', name: 'Sleeping Mask', brand: 'Laneige', note: 'Overnight treatment with hyaluronic acid and peptides. Wake up to plump skin.', price: '$25' },
+        ],
+        tips: ['Apply serums to slightly damp skin for better absorption', 'Facial oil in the PM locks in all your treatment layers', 'Use a humidifier in winter — indoor heating strips moisture', 'Gentle massage when applying moisturizer boosts circulation']
+      },
+      glow: {
+        tag: 'Dry & Dull Skin',
+        title: 'Glow & Hydration Routine',
+        desc: 'Gentle AHA exfoliation combined with deep hydration will reveal your brightest, most radiant skin.',
+        products: [
+          { step: 'Cleanser', name: 'Lactic Acid Gentle Foam', brand: 'REN Clean Skincare', note: 'Cleanses and very gently resurfaces at the same time — perfect for dry skin.', price: '$38' },
+          { step: 'Toner', name: 'Lactic Acid Hydrating Toner', brand: 'Pixi Glow Tonic', note: 'Glycolic acid at a gentle concentration — brightens and hydrates.', price: '$29' },
+          { step: 'Serum', name: 'Vitamin C Serum 10%', brand: 'Klairs', note: 'Mild Vitamin C safe for dry/sensitive skin. Brightens and adds antioxidant defense.', price: '$24' },
+          { step: 'Moisturizer', name: 'Deeply Hydrating Cream', brand: 'Weleda Skin Food', note: 'Intensive botanical formula with plant extracts. Transforms tight, dull skin.', price: '$20' },
+          { step: 'SPF (AM)', name: 'Dewy Finish SPF 50', brand: 'Supergoop! Glow Screen', note: 'SPF with a radiant, glass-skin finish. Doubles as a primer.', price: '$36' },
+        ],
+        tips: ['Layer hydrating products from thinnest to thickest texture', 'Drink plenty of water — internal hydration shows on skin', 'Exfoliate only 1–2x per week with a gentle AHA formula', 'Facial oils added at night can dramatically boost glow']
+      },
+      sensitive: {
+        tag: 'Dry & Sensitive',
+        title: 'Gentle Barrier Repair Routine',
+        desc: 'Rebuild your skin barrier with calming, hydrating ingredients while avoiding anything that triggers irritation.',
+        products: [
+          { step: 'Cleanser', name: 'Toleriane Hydrating Gentle Cleanser', brand: 'La Roche-Posay', note: 'Fragrance-free, rinse-off cleanser developed for sensitive, dry skin. Ultra-soothing.', price: '$15' },
+          { step: 'Toner', name: 'Thermal Spring Water Spray', brand: 'Avène', note: 'Soothes and mineralizes reactive skin. No actives — just pure calming hydration.', price: '$22' },
+          { step: 'Serum', name: 'Hyaluronic Acid B5 Serum', brand: 'The Ordinary', note: 'Pure HA + vitamin B5 to deeply hydrate and support barrier recovery.', price: '$11' },
+          { step: 'Moisturizer', name: 'Cicaplast Baume B5', brand: 'La Roche-Posay', note: 'Barrier-restoring balm with madecassoside and ceramides. A cult classic.', price: '$16' },
+          { step: 'SPF (AM)', name: 'Physical SPF for Sensitive Skin', brand: 'Blue Lizard Sensitive', note: 'Mineral formula with no fragrance or harsh chemicals. Reef-safe.', price: '$18' },
+        ],
+        tips: ['Less is more — a simple 4-step routine outperforms an overwhelming 10-step one', 'Never introduce more than one new product per 2-week period', 'Fragrance is the #1 skin sensitizer — always check ingredient labels', 'If skin reacts, go back to basics: cleanser, moisturizer, SPF only']
+      }
+    },
+    combination: {
+      acne: { tag: 'Combination & Acne-Prone', title: 'Balancing Clear Skin Routine', desc: 'Treat oily areas without overdrying your cheeks. Zone-specific application is your best friend.', products: [
+        { step: 'Cleanser', name: 'AHA/BHA Clarifying Cleanser', brand: 'Drunk Elephant', note: 'Balances all zones without stripping. BHA targets oily T-zone, AHA brightens drier areas.', price: '$34' },
+        { step: 'Toner', name: 'BHA Clarifying Toner', brand: 'Paula\'s Choice 2%', note: 'Apply only to T-zone for targeted pore-clearing and oil control.', price: '$34' },
+        { step: 'Serum', name: 'Niacinamide 10%', brand: 'The Ordinary', note: 'Regulates sebum across the T-zone while being gentle enough for drier cheeks.', price: '$7' },
+        { step: 'Moisturizer', name: 'Hydra Genius Liquid Care', brand: 'L\'Oréal', note: 'Gel-cream texture: hydrating for dry areas, lightweight for oily zones.', price: '$20' },
+        { step: 'SPF (AM)', name: 'Invisible SPF 50 Fluid', brand: 'La Roche-Posay Anthelios', note: 'Non-greasy protection for all skin types. Comfortable on combination skin.', price: '$36' },
+      ], tips: ['Apply BHA only on your T-zone, not cheeks', 'Use a clay mask on T-zone and hydrating mask on cheeks simultaneously', 'Gel moisturizers often work best for combination skin', 'Over-cleansing the T-zone triggers even more oil — keep it gentle'] },
+      aging: { tag: 'Combination & Anti-Aging', title: 'Anti-Aging Balance Routine', desc: 'Combat signs of aging while keeping your T-zone shine-free and cheeks nourished.', products: [
+        { step: 'Cleanser', name: 'Micellar Cleansing Water', brand: 'Garnier', note: 'Gentle no-rinse formula that cleanses without disturbing your skin\'s balance.', price: '$9' },
+        { step: 'Serum (AM)', name: 'Vitamin C + Peptide Serum', brand: 'Ole Henriksen Truth', note: 'Brightens and firms — works for both oily and dry zones.', price: '$55' },
+        { step: 'Treatment (PM)', name: 'Retinol 0.3% Serum', brand: 'Inkey List', note: 'Gentle retinol for anti-aging that won\'t overwhelm combination skin.', price: '$13' },
+        { step: 'Moisturizer', name: 'Gel-Cream Moisturizer', brand: 'Fresh Rose', note: 'Hydrates dry zones, absorbs easily over T-zone. Peptide-infused for firmness.', price: '$48' },
+        { step: 'SPF (AM)', name: 'Sheer SPF 40', brand: 'Supergoop! Unseen', note: 'Invisible, weightless SPF that works as a primer and won\'t cake.', price: '$36' },
+      ], tips: ['Apply richer creams only on dry cheek areas', 'Vitamin C in the morning + retinol at night is the classic anti-aging duo', 'Don\'t skip moisturizer on oily zones — it prevents oil overproduction', 'Exfoliate 1–2x per week to keep combination skin balanced'] },
+      glow: { tag: 'Combination & Dull', title: 'Brightening Balance Routine', desc: 'Even out your skin tone and boost radiance across all zones with targeted exfoliation and antioxidants.', products: [
+        { step: 'Cleanser', name: 'AHA Brightening Cleanser', brand: 'Ole Henriksen', note: 'Gentle AHA formula that brightens and cleanses in one step.', price: '$32' },
+        { step: 'Toner', name: 'Glow Tonic', brand: 'Pixi', note: '5% glycolic acid toner that gently exfoliates to reveal more radiant skin.', price: '$29' },
+        { step: 'Serum', name: 'Alpha Arbutin + Hyaluronic', brand: 'The Ordinary', note: 'Fades dark spots without irritating either oily or dry zones.', price: '$9' },
+        { step: 'Moisturizer', name: 'Glow Recipe Watermelon', brand: 'Glow Recipe', note: 'Hyaluronic acid and AHA-infused gel-cream. Hydrates without heaviness.', price: '$39' },
+        { step: 'SPF (AM)', name: 'Dewy SPF 50', brand: 'Supergoop! Glow Screen', note: 'Gives skin a healthy, luminous finish while providing full UV protection.', price: '$36' },
+      ], tips: ['SPF is non-negotiable to prevent new dark spots from forming', 'Chemical exfoliation (AHAs) is gentler and more even than scrubs', 'Apply AHA toner at night only — skin is more sun-sensitive after', 'Vitamin C serum every morning dramatically speeds brightening'] },
+      sensitive: { tag: 'Combination & Sensitive', title: 'Gentle Balance Routine', desc: 'Calm reactive skin while managing your combination skin\'s dual nature. No harsh ingredients.', products: [
+        { step: 'Cleanser', name: 'Toleriane Gentle Cleanser', brand: 'La Roche-Posay', note: 'Fragrance-free, respects all skin zones without triggering reactions.', price: '$15' },
+        { step: 'Toner', name: 'Centella Asiatica Toner', brand: 'COSRX', note: 'Calming and hydrating. No alcohol or fragrance. Soothes reactive skin.', price: '$18' },
+        { step: 'Serum', name: 'Niacinamide 5% (lower strength)', brand: 'Paula\'s Choice', note: 'Gentler niacinamide concentration for sensitive combination skin.', price: '$30' },
+        { step: 'Moisturizer', name: 'Ultracalming Moisturizer', brand: 'Dermalogica', note: 'Calms combination skin in all zones. Lightweight barrier-supporting formula.', price: '$52' },
+        { step: 'SPF (AM)', name: 'Mineral SPF 50 for Sensitive', brand: 'EltaMD UV Pure', note: 'Physical filter gentle enough for reactive skin. Zero fragrance.', price: '$37' },
+      ], tips: ['Avoid mixing too many actives — sensitive skin needs a slow, gradual approach', 'Calming ingredients: centella asiatica, allantoin, oat extract, aloe vera', 'Keep a skin journal to identify what triggers your reactions', 'Patch test on inner wrist before applying to face'] }
+    },
+    normal: {
+      acne: { tag: 'Normal Skin, Acne Concerns', title: 'Preventive Clear Routine', desc: 'Lucky you — normal skin responds well to most actives. Focus on prevention and gentle maintenance.', products: [
+        { step: 'Cleanser', name: 'Gentle Foaming Cleanser', brand: 'CeraVe', note: 'Balanced cleansing that removes impurities without altering your naturally good balance.', price: '$14' },
+        { step: 'Toner', name: '2% BHA Liquid', brand: 'Paula\'s Choice', note: 'Exfoliates inside pores to prevent blackheads and breakouts.', price: '$34' },
+        { step: 'Serum', name: 'Niacinamide 10% + Zinc', brand: 'The Ordinary', note: 'Preventive care for breakouts, balances oil in problem areas.', price: '$7' },
+        { step: 'Moisturizer', name: 'Daily Moisturizing Lotion', brand: 'CeraVe', note: 'Just enough hydration — not heavy, not drying. Maintains your skin\'s balance.', price: '$16' },
+        { step: 'SPF (AM)', name: 'Everyday Sunscreen SPF 50', brand: 'Supergoop! Play', note: 'Lightweight daily SPF. Your best anti-aging and anti-acne investment.', price: '$22' },
+      ], tips: ['You have great skin — don\'t overcomplicate it', 'Focus on consistency over complexity', 'Exfoliate 2x per week to keep pores clear', 'A clean diet and good sleep are incredibly effective'] },
+      aging: { tag: 'Normal Skin, Anti-Aging', title: 'Longevity & Glow Routine', desc: 'Your skin is in good shape — build lasting habits now for skin that ages gracefully.', products: [
+        { step: 'Cleanser', name: 'Creamy Gel Cleanser', brand: 'Tatcha', note: 'Luxurious and balanced. Maintains your skin\'s natural pH and glow.', price: '$38' },
+        { step: 'Serum (AM)', name: 'CE Ferulic Vitamin C', brand: 'SkinCeuticals', note: 'The gold standard Vitamin C serum. Antioxidant protection and skin firming.', price: '$186' },
+        { step: 'Treatment (PM)', name: 'Retinol 0.5%', brand: 'Neutrogena Rapid Wrinkle Repair', note: 'Clinically proven to smooth fine lines and boost skin renewal.', price: '$21' },
+        { step: 'Moisturizer', name: 'Power Repair Moisturizer', brand: 'Kate Somerville', note: 'Peptide-rich formula for firming, plumping, and maintaining skin texture.', price: '$85' },
+        { step: 'SPF (AM)', name: 'Daily UV Defense SPF 50+', brand: 'Shiseido', note: 'Elegant sunscreen that layers beautifully and prevents photoaging.', price: '$47' },
+      ], tips: ['Start retinol early — prevention beats correction', 'Sunscreen is your most powerful anti-aging tool, full stop', 'Collagen-boosting peptide serums work beautifully on normal skin', 'Adequate sleep and hydration are non-negotiable for aging well'] },
+      glow: { tag: 'Normal Skin, Brightening', title: 'Radiance Routine', desc: 'Enhance what you have with brightening actives and antioxidants for glass-skin luminosity.', products: [
+        { step: 'Cleanser', name: 'Brightening Cleanser', brand: 'Tatcha Rice Wash', note: 'Japanese rice-based formula gently polishes and brightens with each wash.', price: '$38' },
+        { step: 'Toner', name: 'Glow Essence', brand: 'SK-II', note: 'Legendary brightening toner — Pitera (galactomyces) transforms radiance over time.', price: '$185' },
+        { step: 'Serum', name: 'Vitamin C Serum 20%', brand: 'Obagi', note: 'High-strength Vitamin C for serious brightening and dark spot fading.', price: '$90' },
+        { step: 'Moisturizer', name: 'Dream Team Moisturizer', brand: 'Youth to the People', note: 'Kale, spinach, and green tea antioxidants in an elegant, dewy formula.', price: '$48' },
+        { step: 'SPF (AM)', name: 'Glow Screen SPF 40', brand: 'Supergoop!', note: 'Radiance-boosting SPF that doubles as a luminizing primer. Non-negotiable.', price: '$36' },
+      ], tips: ['Vitamin C is most effective when stored in the fridge after opening', 'Exfoliate 2–3x per week — normal skin handles it well', 'Sheet masks 1–2x per week give a major glow boost', 'Get 7–9 hours of sleep — skin regenerates during deep sleep'] },
+      sensitive: { tag: 'Normal, Sensitive-Prone', title: 'Gentle Maintenance Routine', desc: 'Maintain your naturally balanced skin while soothing any reactive tendencies.', products: [
+        { step: 'Cleanser', name: 'Fresh Soy Face Cleanser', brand: 'Fresh', note: 'Ultra-gentle, creamy cleanser with amino acids. Leaves no residue or tightness.', price: '$39' },
+        { step: 'Toner', name: 'Hydrating Toner', brand: 'Tatcha', note: 'Japanese botanical-infused toner that primes skin for better serum absorption.', price: '$48' },
+        { step: 'Serum', name: 'Hyaluronic Acid Serum', brand: 'The Inkey List', note: 'Pure multi-weight HA for deep and surface hydration. Calming and simple.', price: '$13' },
+        { step: 'Moisturizer', name: 'Natural Moisturizing Factors', brand: 'The Ordinary', note: 'Mimics skin\'s own moisturizing complex. Pure, effective, unscented.', price: '$10' },
+        { step: 'SPF (AM)', name: 'Unseen Sunscreen SPF 40', brand: 'Supergoop!', note: 'Invisible, silky SPF that\'s fragrance-free and works under makeup.', price: '$36' },
+      ], tips: ['Your skin is great — focus on maintaining the barrier', 'Fragrance-free products reduce risk of future sensitivity', 'A minimal routine is often the most powerful for balanced skin', 'Annual check-in with a dermatologist keeps you ahead of changes'] }
+    }
+  };
+
+  function showResults() {
+    const skinType = answers[0];
+    const concern = answers[1];
+    const data = routineData[skinType]?.[concern];
+    if (!data) return;
+
+    document.getElementById('quiz-form').style.display = 'none';
+    document.getElementById('result-box').classList.add('visible');
+
+    document.getElementById('result-tag').textContent = data.tag;
+    document.getElementById('result-title').textContent = data.title;
+    document.getElementById('result-desc').textContent = data.desc;
+
+    const grid = document.getElementById('products-grid');
+    grid.innerHTML = data.products.map(p => `
+      <div class="product-card">
+        <div class="product-step">${p.step}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-note">${p.note}</div>
+        <span class="price-tag">${p.price}</span>
+      </div>
+    `).join('');
+
+    const tips = document.getElementById('tips-list');
+    tips.innerHTML = data.tips.map(t => `<li>${t}</li>`).join('');
+  }
+
+  function resetQuiz() {
+    answers[0] = null; answers[1] = null; answers[2] = null;
+    currentQ = 0;
+    document.getElementById('result-box').classList.remove('visible');
+    document.getElementById('quiz-form').style.display = 'block';
+    document.querySelectorAll('.quiz-step').forEach((s, i) => s.style.display = i === 0 ? 'block' : 'none');
+    document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+    document.getElementById('btn-next').disabled = true;
+    document.getElementById('btn-next').textContent = 'Continue →';
+    document.getElementById('btn-back').style.display = 'none';
+    updateProgress();
+  }
+
+  // SKIN GOALS DATA
+  const goalData = {
+    'brightening': {
+      tag: 'Skin Brightening',
+      tagColor: 'background:#FBE8DF;color:#C97D5E',
+      title: 'Illuminate & Even Your Skin Tone',
+      desc: 'Brightening targets melanin overproduction, oxidative stress, and dull surface buildup to reveal a luminous, even complexion.',
+      time: '4 – 12 weeks',
+      tiers: [
+        { level: 1, label: 'Gold Standard', names: 'Vitamin C (L-Ascorbic Acid), Kojic Acid, Azelaic Acid', ingredients: [
+          { name: 'Vitamin C (L-Ascorbic Acid)', how: 'Inhibits tyrosinase enzyme to block melanin formation. Neutralizes free radicals that trigger dark spots. Brightens existing pigment.', products: 'SkinCeuticals CE Ferulic, Melano CC, Paula\'s Choice C15' },
+          { name: 'Kojic Acid', how: 'Derived from fungi; chelates copper ions needed for melanin synthesis. Visible brightening in 4–8 weeks of consistent use.', products: 'The Ordinary Multi-Peptide Serum, Derma E Dark Spot Serum' },
+          { name: 'Azelaic Acid', how: 'Selectively targets hyperactive melanocytes. Also anti-inflammatory and anti-acne. One of the few actives safe in pregnancy.', products: 'Paula\'s Choice 10% Azelaic Booster, The Ordinary Azelaic Acid 10%' },
+        ]},
+        { level: 2, label: 'High Efficacy', names: 'Alpha Arbutin, Niacinamide, Tranexamic Acid', ingredients: [
+          { name: 'Alpha Arbutin', how: 'Slow-release form of hydroquinone without the side effects. Inhibits melanin at multiple points in the pathway. Very well tolerated.', products: 'The Ordinary Alpha Arbutin 2%, NIOD Colour Freedom' },
+          { name: 'Niacinamide (Vitamin B3)', how: 'Blocks transfer of melanin from melanocytes to keratinocytes. Also reduces redness and strengthens barrier — great supporting brightener.', products: 'The Ordinary Niacinamide 10%, Paula\'s Choice 10% Niacinamide' },
+          { name: 'Tranexamic Acid', how: 'Interferes with UV-induced pigment signalling. Particularly effective for melasma and post-inflammatory hyperpigmentation (PIH).', products: 'SkinCeuticals Discoloration Defense, Naturium TXA Serum 5%' },
+        ]},
+        { level: 3, label: 'Supportive', names: 'AHAs (Glycolic/Lactic), Retinoids, Licorice Root Extract', ingredients: [
+          { name: 'Glycolic & Lactic Acid (AHAs)', how: 'Exfoliate dead skin cells that dull complexion. Speed up cell turnover to bring fresh, brighter cells to the surface faster.', products: 'Pixi Glow Tonic, The Ordinary Glycolic Toning Solution, Sunday Riley Good Genes' },
+          { name: 'Retinoids (Retinol/Retinal)', how: 'Accelerate skin renewal, fade pigmentation over time, and enhance penetration of brightening actives applied afterward.', products: 'Differin Adapalene 0.1%, Medik8 Crystal Retinal, Neutrogena Rapid Wrinkle Repair' },
+          { name: 'Licorice Root Extract', how: 'Contains glabridin, which inhibits tyrosinase. Calming and antioxidant properties make it ideal for sensitive skin types.', products: 'Kiehl\'s Clearly Corrective, Dr. Jart+ Cicapair' },
+        ]},
+        { level: 4, label: 'Booster', names: 'Ferulic Acid, Glutathione, Resveratrol', ingredients: [
+          { name: 'Ferulic Acid', how: 'Potent antioxidant that doubles the stability and effectiveness of Vitamins C and E. Always pair with Vitamin C for best results.', products: 'SkinCeuticals CE Ferulic (combined), The Ordinary Resveratrol 3% + Ferulic 3%' },
+          { name: 'Glutathione', how: 'Master antioxidant produced by the body. Topically, helps neutralize oxidative stress that triggers melanin overproduction.', products: 'Various brightening essence products; most effective as oral supplement for systemic effect' },
+          { name: 'Resveratrol', how: 'Plant-derived antioxidant that protects against UV-induced pigmentation. Best used as a PM treatment booster.', products: 'The Ordinary Resveratrol 3%, SkinCeuticals Phloretin CF' },
+        ]},
+      ],
+      tips: ['Always pair brightening actives with broad-spectrum SPF 50+ — UV exposure undoes all progress', 'Vitamin C in the morning + AHA or retinol at night is the classic brightening protocol', 'Results require consistent use for a minimum of 8 weeks — don\'t give up too early', 'Store Vitamin C products in a cool, dark place (or the fridge) to prevent oxidation', 'Niacinamide layered over Vitamin C serum can sometimes cause flushing — wait 20 min between application']
+    },
+
+    'acne-scars': {
+      tag: 'Acne Scar Fading',
+      tagColor: 'background:#FCF0F0;color:#A32D2D',
+      title: 'Fade Scars & Restore Even Skin',
+      desc: 'Acne scars come in two forms: post-inflammatory hyperpigmentation (PIH — flat discoloration) and atrophic/raised scars (texture changes). Different ingredients address each.',
+      time: '8 – 24 weeks',
+      tiers: [
+        { level: 1, label: 'Gold Standard', names: 'Retinoids, Azelaic Acid, Chemical Exfoliants (AHAs/BHAs)', ingredients: [
+          { name: 'Retinoids (Tretinoin / Retinol)', how: 'Accelerate cell turnover to resurface skin and fade PIH. Stimulate collagen production to improve atrophic (pitted) scars over time. Most evidence-backed scar treatment.', products: 'Tretinoin 0.025–0.1% (Rx), The Inkey List Retinol, Medik8 Crystal Retinal' },
+          { name: 'Azelaic Acid 15–20%', how: 'Anti-inflammatory that reduces PIH without irritating active breakouts. FDA-approved for rosacea; also highly effective on post-acne marks.', products: 'Finacea 15% (Rx), Paula\'s Choice 10% Azelaic Booster, The Ordinary Azelaic Acid 10%' },
+          { name: 'AHAs — Glycolic & Lactic Acid', how: 'Chemically exfoliate to speed pigment fading and gradually improve surface texture. Glycolic penetrates deeper; lactic is gentler for sensitive post-acne skin.', products: 'Sunday Riley Good Genes, The Ordinary AHA 30% Peeling Solution, Pixi Glow Tonic' },
+        ]},
+        { level: 2, label: 'High Efficacy', names: 'Tranexamic Acid, Vitamin C, Niacinamide', ingredients: [
+          { name: 'Tranexamic Acid', how: 'Highly effective for PIH by disrupting melanin signalling pathways. Reduces the inflammatory response that causes post-acne darkening in the first place.', products: 'Naturium TXA Serum 5%, SkinCeuticals Discoloration Defense' },
+          { name: 'Vitamin C (stabilized forms)', how: 'Fades dark marks and provides antioxidant protection. Vitamin C derivatives (ascorbyl glucoside, MAP) are better tolerated on post-acne skin than L-ascorbic acid.', products: 'Melano CC, Klairs Freshly Juiced Vitamin C Drop' },
+          { name: 'Niacinamide 5–10%', how: 'Blocks melanin transfer to reduce PIH discoloration. Regulates sebum to prevent new breakouts. Strengthens skin barrier weakened by acne.', products: 'The Ordinary Niacinamide 10% + Zinc, Paula\'s Choice 10% Niacinamide Booster' },
+        ]},
+        { level: 3, label: 'Supportive', names: 'BHA (Salicylic Acid), Centella Asiatica, Alpha Arbutin', ingredients: [
+          { name: 'Salicylic Acid (BHA)', how: 'Oil-soluble exfoliant that penetrates pores. Reduces active breakouts (preventing new scars) and gently resurfaces existing texture.', products: 'Paula\'s Choice 2% BHA Liquid, COSRX BHA Blackhead Power Liquid, The Inkey List BHA' },
+          { name: 'Centella Asiatica (Cica)', how: 'Stimulates collagen synthesis and reduces redness around scars. Anti-inflammatory properties help calm skin during healing phase.', products: 'Dr. Jart+ Cicapair Tiger Grass, COSRX Centella Blemish Cream' },
+          { name: 'Alpha Arbutin 2%', how: 'Steady melanin inhibitor that complements tranexamic acid and Vitamin C for a multi-pronged approach to PIH.', products: 'The Ordinary Alpha Arbutin 2% + HA, NIOD Colour Freedom' },
+        ]},
+        { level: 4, label: 'Booster', names: 'Rosehip Seed Oil, Bakuchiol, Licorice Root', ingredients: [
+          { name: 'Rosehip Seed Oil', how: 'Rich in vitamin A analogues and linoleic acid. Helps reduce discoloration and supports barrier repair on scarred skin. Best as PM facial oil.', products: 'Trilogy Rosehip Oil, The Ordinary 100% Organic Cold-Pressed Rosehip Seed Oil' },
+          { name: 'Bakuchiol', how: 'Plant-based retinol alternative with gentler action. Good for sensitive skin types prone to acne who can\'t tolerate traditional retinoids.', products: 'Bybi Bakuchiol Booster, Herbivore Bakuchiol Retinol Alternative Serum' },
+          { name: 'Licorice Root (Glabridin)', how: 'Tyrosinase inhibitor and anti-inflammatory. Gentle enough to use daily; supports reduction of lingering red/pink post-acne marks.', products: 'Kiehl\'s Clearly Corrective Serum, various brightening creams' },
+        ]},
+      ],
+      tips: ['Prevent new scars first — clear active acne before focusing solely on fading old marks', 'Never pick or pop pimples — this dramatically increases PIH and scar depth', 'SPF 50+ every morning is mandatory — UV turns fading marks back darker overnight', 'Pitted (atrophic) scars respond to retinoids but may require professional treatments (microneedling, peels)', 'Be patient with PIH — even the most effective routine takes 3–6 months of consistency']
+    },
+
+    'pores': {
+      tag: 'Reduce Pores',
+      tagColor: 'background:#E8F0E7;color:#4E6B4D',
+      title: 'Minimize & Clarify Enlarged Pores',
+      desc: 'Pore size is largely genetic, but their visible appearance can be significantly reduced by keeping them clear of sebum and debris, and by tightening the surrounding skin structure.',
+      time: '4 – 8 weeks',
+      tiers: [
+        { level: 1, label: 'Gold Standard', names: 'BHA (Salicylic Acid), Retinoids, Niacinamide', ingredients: [
+          { name: 'Salicylic Acid (BHA 1–2%)', how: 'Oil-soluble — the only exfoliant that actually penetrates inside pores to dissolve the sebum and dead cells that stretch them open. The #1 ingredient for visible pore reduction.', products: 'Paula\'s Choice 2% BHA Liquid Exfoliant, COSRX BHA Power Liquid, The Inkey List BHA' },
+          { name: 'Retinoids (Retinol / Tretinoin)', how: 'Increase cell turnover, stimulate collagen around pores (tightening their edges), and reduce sebum production over time. Long-term the most structural improvement.', products: 'Differin Adapalene, Tretinoin 0.025% Rx, La Roche-Posay Effaclar A.G.E.' },
+          { name: 'Niacinamide 10%', how: 'Directly reduces sebum production and pore visibility. Clinical studies show 20–30% reduction in visible pore size after 8 weeks. Anti-inflammatory, no irritation.', products: 'The Ordinary Niacinamide 10% + Zinc 1%, Paula\'s Choice 10% Niacinamide Booster' },
+        ]},
+        { level: 2, label: 'High Efficacy', names: 'AHAs, Benzoyl Peroxide, Clay/Charcoal', ingredients: [
+          { name: 'Glycolic & Lactic Acid (AHAs)', how: 'Surface exfoliation prevents buildup that stretches pores. Weekly AHA peels dramatically improve skin texture and reduce the shadow effect that makes pores look larger.', products: 'The Ordinary Glycolic Acid 7% Toning Solution, Sunday Riley Good Genes' },
+          { name: 'Benzoyl Peroxide 2.5–5%', how: 'Kills acne-causing bacteria and reduces the inflammatory response that enlarges pores. Lower concentrations (2.5%) are equally effective with less irritation.', products: 'PanOxyl 4% Wash, La Roche-Posay Effaclar Duo+' },
+          { name: 'Clay (Kaolin / Bentonite)', how: 'Physically absorbs excess sebum and draws out impurities from pores. Best used as a weekly mask to deep-cleanse without stripping skin daily.', products: 'Aztec Secret Indian Healing Clay, Innisfree Super Volcanic Pore Clay Mask' },
+        ]},
+        { level: 3, label: 'Supportive', names: 'Zinc PCA, Peptides, Hyaluronic Acid', ingredients: [
+          { name: 'Zinc PCA', how: 'Regulates sebum production at the source (sebaceous glands). Used in toners and serums to prevent the oil overproduction that keeps pores blocked.', products: 'The Ordinary Zinc PCA 1%, La Roche-Posay Serozinc' },
+          { name: 'Collagen-Stimulating Peptides', how: 'Strengthen the dermal structure around pores, gradually improving skin\'s ability to "snap back" and keep pores smaller. Best in PM moisturizers.', products: 'The Ordinary "Buffet", NIOD CAIS, Olay Regenerist Micro-Sculpting Serum' },
+          { name: 'Hyaluronic Acid', how: 'Hydrated skin has better elasticity and plumpness — this literally pushes pores closed from the outside. Dehydrated skin makes pores more prominent.', products: 'The Ordinary Hyaluronic Acid 2% + B5, Neutrogena Hydro Boost' },
+        ]},
+        { level: 4, label: 'Booster', names: 'Witch Hazel (Alcohol-free), Retinyl Palmitate, Adenosine', ingredients: [
+          { name: 'Witch Hazel (Alcohol-free)', how: 'Plant-derived astringent that temporarily tightens pore appearance. Must be alcohol-free to avoid over-drying that paradoxically increases oil production.', products: 'Thayers Witch Hazel Toner, Dickinson\'s Enhanced Witch Hazel' },
+          { name: 'Adenosine', how: 'Increases skin firmness and supports collagen synthesis, helping the skin structure around pores remain tight over time.', products: 'Often found in firming serums and eye creams; COSRX Advanced Snail' },
+          { name: 'Green Tea Extract (EGCG)', how: 'Antioxidant that reduces sebum oxidation (which leads to blackheads) and has mild anti-inflammatory effects on pore congestion.', products: 'Innisfree Green Tea Seed Serum, Origins Checks and Balances' },
+        ]},
+      ],
+      tips: ['You cannot permanently shrink pore size — but you can minimize their appearance dramatically', 'Double cleanse in the evening to fully remove SPF, makeup, and sebum before actives', 'Never use harsh scrubs on enlarged pores — this causes micro-tears and worsens appearance', 'Weekly BHA exfoliation is more effective than daily cleansing alone for deep pore clearing', 'Primers with silicones create an immediate blurring effect on pores for same-day results']
+    },
+
+    'slow-aging': {
+      tag: 'Slow Aging',
+      tagColor: 'background:#F7EDD8;color:#C9A96E',
+      title: 'Preserve & Protect Your Youth',
+      desc: 'Slowing aging is about defence — protecting against the UV radiation, free radicals, and inflammation that degrade collagen, elastin, and skin function over time.',
+      time: 'Ongoing — cumulative benefits',
+      tiers: [
+        { level: 1, label: 'Gold Standard', names: 'Broad-Spectrum SPF 50+, Vitamin C + E + Ferulic, Retinoids', ingredients: [
+          { name: 'Broad-Spectrum SPF 50+', how: 'UV radiation causes 80–90% of visible skin aging (photoaging). This is the single most impactful anti-aging intervention available. Non-negotiable, year-round, indoors included.', products: 'EltaMD UV Clear SPF 46, Supergoop! Unseen SPF 40, La Roche-Posay Anthelios SPF 60' },
+          { name: 'Vitamin C + E + Ferulic Acid', how: 'Antioxidant trio that neutralizes UV-induced free radicals. Ferulic doubles Vitamin C\'s stability. Prevents collagen degradation before it starts.', products: 'SkinCeuticals CE Ferulic ($186), Paula\'s Choice C15 Super Booster, Timeless Vitamin C+E+Ferulic' },
+          { name: 'Retinoids (preventive low-dose)', how: 'Start low (0.025% retinol) in your late 20s to maintain cell turnover and stimulate collagen before visible signs appear. Prevention is far more effective than correction.', products: 'The Inkey List Retinol 0.5%, RoC Retinol Correxion, Differin Adapalene 0.1%' },
+        ]},
+        { level: 2, label: 'High Efficacy', names: 'Niacinamide, Peptides, AHAs (weekly)', ingredients: [
+          { name: 'Niacinamide 5–10%', how: 'Boosts ceramide and protein production, protects against oxidative stress, and inhibits UV-induced transfer of melanin. A comprehensive skin-preserving active.', products: 'The Ordinary Niacinamide 10% + Zinc, Paula\'s Choice 10% Niacinamide Booster' },
+          { name: 'Collagen & Elastin Peptides', how: 'Signal fibroblasts to produce more collagen and elastin before visible loss occurs. Palmitoyl pentapeptide-4 (Matrixyl) has the strongest clinical evidence.', products: 'Olay Regenerist Serum, The Ordinary "Buffet", StriVectin-SD Power Serum' },
+          { name: 'AHAs (regular exfoliation)', how: 'Maintain skin\'s renewal rate which naturally slows with age. Weekly glycolic/lactic acid use keeps skin fresher and more receptive to preventive actives.', products: 'Pixi Glow Tonic, The Ordinary Glycolic Acid 7%, NeoStrata Glycolic Renewal Serum' },
+        ]},
+        { level: 3, label: 'Supportive', names: 'Ceramides, Hyaluronic Acid, Green Tea / Resveratrol', ingredients: [
+          { name: 'Ceramides', how: 'Maintain the skin barrier integrity that declines with age. A strong barrier prevents trans-epidermal water loss, keeping skin plump and resilient.', products: 'CeraVe PM Moisturizer, Paula\'s Choice Omega+ Moisturizer' },
+          { name: 'Hyaluronic Acid', how: 'Skin\'s HA content naturally declines with age. Topical HA maintains surface hydration and plumpness that keeps fine lines at bay.', products: 'The Ordinary HA 2% + B5, SkinCeuticals HA Intensifier' },
+          { name: 'Green Tea / Resveratrol / Polyphenols', how: 'Plant antioxidants that defend against environmental free radicals. Best used as PM layer to repair daily oxidative damage during sleep.', products: 'Youth to the People Superfood Serum, The Ordinary Resveratrol 3%' },
+        ]},
+        { level: 4, label: 'Booster', names: 'CoQ10, Bakuchiol, NAD+ precursors (topical)', ingredients: [
+          { name: 'Coenzyme Q10 (Ubiquinone)', how: 'Antioxidant naturally produced by skin that declines with age. Topical CoQ10 supports mitochondrial function in skin cells and reduces free radical damage.', products: 'Nivea Q10 products, Eucerin Q10 Anti-Wrinkle Cream' },
+          { name: 'Bakuchiol', how: 'Retinol alternative from Babchi plant. Same pathway activation (retinoic acid receptors) with significantly less irritation. Good for those who can\'t tolerate retinoids.', products: 'Herbivore Bakuchiol Serum, Bybi Bakuchiol Booster, Olehenriksen Strength Trainer' },
+          { name: 'Astaxanthin', how: 'Marine carotenoid antioxidant — 6000x stronger than Vitamin C in free radical scavenging. Early research shows strong photoprotective and anti-aging properties.', products: 'Nutraceutix Astaxanthin, various premium serums' },
+        ]},
+      ],
+      tips: ['Sun protection started in your 20s delivers the most dramatic anti-aging returns decades later', 'Antioxidant serum every morning before SPF creates a potent protective shield', 'Sleep is when skin repairs itself — 7–9 hours is a clinically proven anti-aging intervention', 'Smoking and excessive alcohol accelerate collagen breakdown faster than almost any external factor', 'Diet rich in antioxidants (berries, leafy greens) supports skin from the inside out']
+    },
+
+    'reverse-aging': {
+      tag: 'Reverse Aging',
+      tagColor: 'background:#EEEDFE;color:#534AB7',
+      title: 'Turn Back the Clock on Skin',
+      desc: 'Reversing visible aging requires high-concentration actives that stimulate new collagen, resurface damaged skin, and address deep structural changes — this is corrective, not preventive.',
+      time: '12 – 52 weeks',
+      tiers: [
+        { level: 1, label: 'Gold Standard', names: 'Tretinoin (Prescription Retinoid), High-dose Vitamin C, Glycolic Acid', ingredients: [
+          { name: 'Tretinoin 0.025–0.1% (Rx)', how: 'The most clinically validated topical for reversing photoaging. Increases collagen synthesis, reduces deep wrinkles, fades pigmentation, and normalizes melanocyte distribution. Requires prescription.', products: 'Tretinoin 0.025% (starter), 0.05%, 0.1% Rx. Generic tretinoin available affordably' },
+          { name: 'Vitamin C 15–20% L-Ascorbic Acid', how: 'High-dose ascorbic acid reverses existing collagen loss by directly stimulating synthesis. Most effective corrective brightening for existing sun damage and age spots.', products: 'SkinCeuticals CE Ferulic, Obagi Professional-C Serum 20%, Drunk Elephant C-Firma' },
+          { name: 'Glycolic Acid (10%+ or professional peels)', how: 'Deep chemical exfoliation that resurfaces sun-damaged skin, fades pigment, and stimulates new collagen over multiple sessions. Professional 20–70% peels show dramatic results.', products: 'The Ordinary AHA 30% Peeling Solution (monthly), NeoStrata Resurface, professional peel treatments' },
+        ]},
+        { level: 2, label: 'High Efficacy', names: 'Retinaldehyde, Peptide Complexes, Exosomes', ingredients: [
+          { name: 'Retinaldehyde (Retinal)', how: 'The most potent OTC retinoid — converts to retinoic acid (tretinoin) directly in skin. 10x stronger than retinol, yet gentler than tretinoin. Corrects wrinkles and texture visibly.', products: 'Medik8 Crystal Retinal 10, Avène RetrinAL 0.1 Intensive Cream' },
+          { name: 'Advanced Peptide Complexes', how: 'Matrixyl 3000, Argireline, and copper peptides at therapeutic concentrations signal deep tissue repair, relaxing dynamic wrinkles and rebuilding the dermal matrix.', products: 'NIOD CAIS, The Ordinary "Buffet" + Copper Peptides, Revision Skincare DEJ Eye Cream' },
+          { name: 'Growth Factors / Exosomes', how: 'Derived from stem cells, growth factors signal cellular repair mechanisms. Among the most advanced OTC ingredients for correcting wrinkles and restoring skin density.', products: 'SkinMedica TNS Advanced+ Serum, Revision Skincare Revox Line Relaxer' },
+        ]},
+        { level: 3, label: 'Supportive', names: 'AHAs (regular rotation), Niacinamide, Ceramides + Cholesterol', ingredients: [
+          { name: 'AHA Rotation (Glycolic + Lactic)', how: 'Alternating AHA types resurfaces different depths and keeps skin optimally renewed between stronger treatments. Essential supporting pillar for all corrective routines.', products: 'Sunday Riley Good Genes (lactic), Drunk Elephant T.L.C. Framboos (multi-acid)' },
+          { name: 'High-dose Niacinamide 10%', how: 'Corrects barrier dysfunction that develops with aging, boosts ceramide production, and measurably improves skin elasticity and texture over 12 weeks.', products: 'Paula\'s Choice 10% Niacinamide, The Inkey List Niacinamide, Naturium Niacinamide Serum 12%' },
+          { name: 'Ceramide + Cholesterol + Fatty Acid Complex', how: 'Repairs the lipid bilayer that degrades with age. Critical for allowing corrective actives to function without causing irritation or barrier compromise.', products: 'CeraVe Moisturizing Cream, Dr. Jart+ Ceramidin Cream, Paula\'s Choice Omega+ Moisturizer' },
+        ]},
+        { level: 4, label: 'Booster', names: 'EGF (Epidermal Growth Factor), Snail Secretion Filtrate, DMAE', ingredients: [
+          { name: 'Epidermal Growth Factor (EGF)', how: 'Protein signal that stimulates epidermal cell renewal and enhances wound-healing pathways. Korean skincare pioneered its use; increasingly used in corrective serums.', products: 'COSRX Advanced Snail 96 Mucin (contains EGF-like factors), various K-beauty essence products' },
+          { name: 'Snail Secretion Filtrate', how: 'Contains a complex of growth factors, glycoproteins, and hyaluronic acid that accelerates skin regeneration and visibly repairs rough, aging texture.', products: 'COSRX Advanced Snail 96 Mucin Power Essence, Mizon All in One Snail Repair Cream' },
+          { name: 'DMAE (Dimethylaminoethanol)', how: 'Membrane stabilizer that creates a temporary but immediate firming and lifting effect. Best for areas of visible sagging when used in targeted serums.', products: 'Dr. Brandt Do Not Age Firming Serum, various firming eye creams' },
+        ]},
+      ],
+      tips: ['Tretinoin is the most clinically validated ingredient for reversing aging — ask your dermatologist about a prescription', 'Go slow — introduce one corrective active at a time to allow your barrier to adapt', 'Professional treatments (laser resurfacing, RF microneedling, chemical peels) significantly accelerate topical results', 'Drink adequate water and optimize nutrition — skin\'s repair mechanisms need building blocks', 'Consistent use for 6–12 months often required before maximum corrective results are visible']
+    },
+
+    'fine-lines': {
+      tag: 'Fine Lines',
+      tagColor: 'background:#E1F5EE;color:#0F6E56',
+      title: 'Smooth & Fill Fine Lines',
+      desc: 'Fine lines arise from collagen loss, repeated muscle movement, and dehydration. The most effective approaches target all three simultaneously — structural repair, plumping, and surface smoothing.',
+      time: '8 – 16 weeks',
+      tiers: [
+        { level: 1, label: 'Gold Standard', names: 'Retinoids, Hyaluronic Acid, Peptides (Matrixyl, Argireline)', ingredients: [
+          { name: 'Retinoids (Retinol → Tretinoin)', how: 'Clinically proven to reduce fine lines by stimulating new collagen fibers and accelerating the removal of old, disorganized collagen. The most evidence-backed OTC treatment for lines.', products: 'La Roche-Posay Redermic R, RoC Retinol Correxion, Medik8 Crystal Retinal, Tretinoin Rx' },
+          { name: 'Multi-weight Hyaluronic Acid', how: 'Low-molecular HA penetrates to dermis where it plumps from within; high-molecular HA sits on surface, immediately smoothing the appearance of fine lines. Use on damp skin.', products: 'The Ordinary HA 2% + B5, SkinCeuticals HA Intensifier, Neutrogena Hydro Boost' },
+          { name: 'Matrixyl 3000 (Palmitoyl Tripeptide-1 + Tetrapeptide-7)', how: 'Signals fibroblasts to produce new collagen and hyaluronic acid in the dermis. Clinical studies show 45% reduction in wrinkle depth after 2 months of use.', products: 'The Ordinary "Buffet", NIOD CAIS, Olay Regenerist Serum (contains peptides)' },
+        ]},
+        { level: 2, label: 'High Efficacy', names: 'Argireline, Vitamin C, AHAs', ingredients: [
+          { name: 'Argireline (Acetyl Hexapeptide-3)', how: 'Mimics Botox mechanism — relaxes facial muscle contractions that create dynamic expression lines (forehead, crow\'s feet, smile lines). Best in targeted serums.', products: 'The Ordinary Argireline Solution 10%, Derm Institute Anti Gravity Peptide' },
+          { name: 'Vitamin C 10–20%', how: 'Essential cofactor for collagen synthesis. Without adequate Vitamin C, fibroblasts cannot produce properly structured collagen. Also firms and brightens thinning skin.', products: 'SkinCeuticals CE Ferulic, Paula\'s Choice C15, Klairs Freshly Juiced Vitamin C' },
+          { name: 'Glycolic Acid (surface resurfacing)', how: 'Resurfaces the top layer of skin where fine lines are most visible, while stimulating collagen production in the dermis below. Weekly use shows cumulative improvement.', products: 'Sunday Riley Good Genes, NeoStrata Resurface, The Ordinary Glycolic Toning Solution' },
+        ]},
+        { level: 3, label: 'Supportive', names: 'Ceramides, Squalane, Polyglutamic Acid', ingredients: [
+          { name: 'Ceramides (1, 3, 6-II)', how: 'Fine lines are dramatically worsened by dehydration from a damaged barrier. Ceramides rebuild the lipid matrix, keeping skin plump and lines less visible throughout the day.', products: 'CeraVe Skin Renewing Night Cream, Paula\'s Choice Omega+ Moisturizer, Dr. Jart+ Ceramidin' },
+          { name: 'Squalane', how: 'Lightweight oil that mimics skin\'s own lipids. Seals in all water-binding ingredients and visibly softens the look of fine lines, especially around eyes and mouth.', products: 'The Ordinary 100% Plant-Derived Squalane, Biossance Squalane + Phyto-Retinol Serum' },
+          { name: 'Polyglutamic Acid (PGA)', how: '4x more hydrating than hyaluronic acid by film-forming ability. Creates a moisture-locking matrix on skin surface that visibly plumps fine lines and prevents water loss.', products: 'The Inkey List Polyglutamic Acid, Biossance Squalane + Phyto-Retinol' },
+        ]},
+        { level: 4, label: 'Booster', names: 'Bakuchiol, Copper Peptides, Plant Oils (Sea Buckthorn, Rosehip)', ingredients: [
+          { name: 'Copper Peptides (GHK-Cu)', how: 'Unique peptide that stimulates collagen and elastin production while also remodeling existing scar tissue. Helps smooth rough skin texture associated with fine lines.', products: 'The Ordinary Buffet + Copper Peptides 1%, NIOD Copper Amino Isolate Serum' },
+          { name: 'Bakuchiol', how: 'Gentle retinol alternative that activates the same retinoic acid receptors without sensitivity. Ideal for those whose skin is too reactive for retinoids around delicate eye area.', products: 'Bybi Bakuchiol Booster, Olehenriksen Strength Trainer Peptide Boost Moisturizer' },
+          { name: 'Sea Buckthorn + Rosehip Oils', how: 'Exceptionally rich in skin-identical fatty acids, vitamins A, C, and E. Applied as final PM step, they deeply nourish thinning skin and reduce the appearance of fine lines overnight.', products: 'Trilogy Certified Organic Rosehip Oil, Pai Rosehip BioRegenerate Oil' },
+        ]},
+      ],
+      tips: ['Sleep on a silk pillowcase — cotton creates sleep lines that become permanent with time', 'Stay hydrated — even mild dehydration makes fine lines 20–30% more visible', 'Apply eye cream with your ring finger using light tapping — tugging this delicate skin worsens lines', 'Never skip SPF around eyes and lips where fine lines first appear', 'Humidify your bedroom in dry seasons — skin loses moisture rapidly during sleep in dry air']
+    }
+  };
+
+  function switchGoal(el, goalKey) {
+    document.querySelectorAll('.goal-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    renderGoal(goalKey);
+  }
+
+  function renderGoal(key) {
+    const d = goalData[key];
+    document.getElementById('goal-tag').textContent = d.tag;
+    document.getElementById('goal-tag').style.cssText = d.tagColor + ';display:inline-block;font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;padding:0.35rem 1rem;border-radius:100px;margin-bottom:0.75rem;';
+    document.getElementById('goal-title').textContent = d.title;
+    document.getElementById('goal-desc').textContent = d.desc;
+    document.getElementById('goal-time').textContent = d.time;
+
+    const ingEl = document.getElementById('goal-ingredients');
+    ingEl.innerHTML = d.tiers.map(tier => `
+      <div class="ing-tier-card tier${tier.level}">
+        <div class="tier-header" onclick="toggleTier(this)">
+          <div class="tier-badge">T${tier.level}</div>
+          <div>
+            <div class="tier-label">Tier ${tier.level} — ${tier.label}</div>
+            <div class="tier-names">${tier.names}</div>
+          </div>
+          <div class="tier-toggle">▼</div>
+        </div>
+        <div class="tier-body ${tier.level === 1 ? 'open' : ''}">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;padding:0.5rem 0 0.25rem;border-bottom:1px solid var(--border);margin-bottom:0.25rem;">
+            <span style="font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-soft);">Ingredient</span>
+            <span style="font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-soft);">How it works</span>
+            <span style="font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-soft);">Product examples</span>
+          </div>
+          ${tier.ingredients.map(ing => `
+            <div class="ing-item">
+              <div class="ing-item-name">${ing.name}</div>
+              <div class="ing-item-how">${ing.how}</div>
+              <div class="ing-item-products">${ing.products}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('goal-tips').innerHTML = d.tips.map(t => `<li>${t}</li>`).join('');
+  }
+
+  function toggleTier(header) {
+    const body = header.nextElementSibling;
+    const toggle = header.querySelector('.tier-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    toggle.classList.toggle('open', !isOpen);
+  }
+
+  renderGoal('brightening');
+
+  // ── INGREDIENT ENCYCLOPEDIA ──────────────────────────────────────
+  const INGS = [
+    // EXFOLIANTS
+    { name:'Glycolic Acid', aka:'AHA · Alpha-hydroxy acid', cat:'Exfoliant', what:'The smallest AHA molecule — penetrates deepest to exfoliate dead skin cells, accelerate cell turnover, fade dark spots, and stimulate collagen production. Widely studied and clinically proven.', benefits:['Brightening','Texture','Anti-aging','Hyperpigmentation'], use:'PM only · 2–3× per week · pH 3–4 · always follow with SPF next morning', skinFor:'Normal · Oily · Combination · Dry (low %)', avoid:'Sensitive skin (use lactic instead) · Do not combine with strong retinoids same night' },
+    { name:'Lactic Acid', aka:'AHA · Milk-derived or synthetic', cat:'Exfoliant', what:'A larger AHA molecule that exfoliates more gently than glycolic. Also a humectant — it hydrates while it resurfaces. Ideal first AHA for beginners and dry/sensitive skin types.', benefits:['Brightening','Hydration','Texture','Fine lines'], use:'PM · 1–3× per week · can layer under moisturizer · use SPF next AM', skinFor:'All skin types · Especially dry · Sensitive', avoid:'Active breakouts with broken skin · Never daytime without SPF' },
+    { name:'Mandelic Acid', aka:'AHA · Almond-derived', cat:'Exfoliant', what:'The gentlest AHA due to its large molecule size. Antibacterial properties make it uniquely effective for acne-prone skin. Excellent first AHA for dark skin tones with lower PIH risk.', benefits:['Acne','Brightening','Texture'], use:'PM · 2–3× per week · safe for most sensitive types', skinFor:'Sensitive · Acne-prone · Darker skin tones', avoid:'Very few contraindications — one of safest AHAs' },
+    { name:'Salicylic Acid (BHA)', aka:'BHA · Beta-hydroxy acid', cat:'Exfoliant', what:'Oil-soluble exfoliant — the only acid that penetrates inside the pore lining to dissolve sebum and clear blackheads. Anti-inflammatory and antibacterial. The gold standard for acne-prone and oily skin.', benefits:['Acne','Pores','Oil control','Texture'], use:'AM or PM · daily (low %) or 2–3× per week (higher %) · avoid eye area', skinFor:'Oily · Acne-prone · Combination', avoid:'Dry skin (can over-strip) · Aspirin allergy · Pregnancy (avoid high %)' },
+    { name:'Azelaic Acid', aka:'Dicarboxylic acid · from grain', cat:'Exfoliant', what:'Multi-tasking powerhouse: inhibits melanin production, kills acne bacteria, reduces inflammation and redness. One of the few brightening ingredients safe during pregnancy. Excellent for rosacea.', benefits:['Brightening','Acne','Redness','Rosacea','PIH'], use:'AM or PM · can use daily · suitable for morning use without SPF concerns', skinFor:'All skin types · Sensitive · Pregnant · Rosacea', avoid:'Few contraindications — very well tolerated' },
+    { name:'PHAs (Gluconolactone, Lactobionic)', aka:'Poly-hydroxy acids · Next-gen AHAs', cat:'Exfoliant', what:'Largest AHA molecules — exfoliate only the outermost skin surface with virtually no irritation. Also humectant (hydrating) and antioxidant. Safe for eczema, rosacea, and post-procedure skin.', benefits:['Texture','Hydration','Barrier support'], use:'AM or PM · daily OK · gentlest exfoliant family', skinFor:'Sensitive · Compromised barrier · Eczema-prone · Post-procedure', avoid:'No known contraindications at typical concentrations' },
+    { name:'Benzoyl Peroxide', aka:'BPO', cat:'Exfoliant', what:'Releases oxygen in the pore, directly killing the anaerobic P. acnes bacteria responsible for inflammatory acne. Reduces whiteheads and papules. 2.5% is as effective as 10% with far less irritation.', benefits:['Acne','Bacteria reduction'], use:'PM preferred · start with 2.5% · spot treat or thin layer · bleaches fabrics', skinFor:'Oily · Acne-prone', avoid:'Dry skin · Do not combine with retinol same application · bleaches towels/pillowcases' },
+    { name:'Tartaric Acid', aka:'AHA · Wine-derived', cat:'Exfoliant', what:'Gentle AHA derived from grapes. Mild exfoliation with antioxidant properties. Less well-studied than glycolic or lactic but a nice boosting ingredient in multi-acid formulas.', benefits:['Brightening','Texture'], use:'PM · typically found combined with other acids', skinFor:'Most skin types', avoid:'Active broken skin' },
+
+    // ANTIOXIDANTS
+    { name:'Vitamin C (L-Ascorbic Acid)', aka:'LAA · Ascorbic acid', cat:'Antioxidant', what:'The most potent, best-studied topical antioxidant. Neutralizes UV-induced free radicals, directly stimulates collagen synthesis, inhibits melanin production, and brightens. Works synergistically with Vitamin E and ferulic acid.', benefits:['Anti-aging','Brightening','Collagen','SPF synergy'], use:'AM only · pH under 3.5 · store in fridge · use within 3 months of opening', skinFor:'Normal · Combination · Oily', avoid:'Sensitive skin (use vitamin C derivatives instead) · Do not mix with niacinamide same step (wait 20 min)' },
+    { name:'Vitamin C Derivatives', aka:'Ascorbyl Glucoside · MAP · SAP · AA2G', cat:'Antioxidant', what:'Stabilized forms of Vitamin C that are gentler and less likely to oxidize or irritate. Less potent than L-ascorbic acid but suitable for sensitive skin. Convert to active vitamin C once absorbed.', benefits:['Brightening','Anti-aging','Antioxidant'], use:'AM or PM · more stable, longer shelf life · can use daily', skinFor:'All types · Sensitive · Rosacea-prone', avoid:'Those who can tolerate straight LAA may prefer its stronger effect' },
+    { name:'Vitamin E (Tocopherol)', aka:'Tocopherol · Alpha-tocopherol', cat:'Antioxidant', what:'Fat-soluble antioxidant that protects cell membranes. Stabilizes and potentiates Vitamin C. Moisturizing on its own. Essential pairing with Vitamin C for maximum antioxidant protection.', benefits:['Antioxidant','Hydration','Barrier'], use:'AM or PM · best paired with Vitamin C · common in moisturizers', skinFor:'All skin types', avoid:'Tocopherol acetate (esterified form) is less effective and can clog pores in high amounts' },
+    { name:'Ferulic Acid', aka:'Hydroxycinnamic acid · plant antioxidant', cat:'Antioxidant', what:'Plant-derived antioxidant that dramatically stabilizes Vitamin C and doubles its photoprotective effectiveness. Works as a UV filter enhancer. Almost always paired with C+E.', benefits:['Antioxidant','SPF synergy','Brightening'], use:'AM · in the classic C+E+Ferulic formula · prevents C oxidation', skinFor:'All skin types', avoid:'Few contraindications — generally very well tolerated' },
+    { name:'Resveratrol', aka:'Polyphenol · grape/plant derived', cat:'Antioxidant', what:'Potent plant antioxidant found in grape skins and red wine. Activates sirtuins (longevity proteins), neutralizes free radicals, reduces inflammation, and may slow cellular aging.', benefits:['Anti-aging','Antioxidant','Brightening'], use:'PM preferred · pairs well with ferulic acid', skinFor:'All skin types', avoid:'No significant contraindications' },
+    { name:'Astaxanthin', aka:'Marine carotenoid', cat:'Antioxidant', what:'Derived from microalgae. One of the most powerful antioxidants known — 6000x stronger than Vitamin C in free radical scavenging (in vitro). Anti-inflammatory, photoprotective, and firming.', benefits:['Anti-aging','Antioxidant','Firmness'], use:'AM or PM · most potent as oral supplement too', skinFor:'All skin types', avoid:'No known contraindications' },
+    { name:'Coenzyme Q10 (CoQ10)', aka:'Ubiquinone · Ubiquinol', cat:'Antioxidant', what:'Naturally produced by skin cells to power mitochondria; declines with age. Topical CoQ10 replenishes cellular energy, neutralizes free radicals, and reduces the appearance of fine lines.', benefits:['Anti-aging','Antioxidant','Energy metabolism'], use:'AM or PM · common in creams and serums', skinFor:'All skin types · especially aging', avoid:'No known contraindications' },
+    { name:'Green Tea Extract (EGCG)', aka:'Epigallocatechin gallate · Camellia sinensis', cat:'Antioxidant', what:'Rich in catechin polyphenols that neutralize free radicals, reduce UV-induced oxidative stress, calm inflammation, and mildly reduce sebum oxidation (preventing blackheads).', benefits:['Antioxidant','Soothing','Oil control'], use:'AM or PM · found in serums, toners, moisturizers', skinFor:'All types · Oily · Sensitive', avoid:'No significant contraindications' },
+    { name:'Niacinamide (Vitamin B3)', aka:'Nicotinamide', cat:'Antioxidant', what:'Versatile vitamin B3 derivative. Blocks melanin transfer to reduce pigmentation, regulates sebum, strengthens the skin barrier by boosting ceramide production, reduces redness, and minimizes pore appearance. One of the most universally tolerated actives.', benefits:['Brightening','Oil control','Pores','Barrier','Anti-aging'], use:'AM or PM · daily · layer after water-based serums', skinFor:'All skin types', avoid:'Very high % (20%+) can cause temporary flushing in some people' },
+
+    // RETINOIDS
+    { name:'Retinol', aka:'Vitamin A alcohol · OTC retinoid', cat:'Retinoid', what:'Converts to retinaldehyde then to retinoic acid in skin. Speeds cell turnover, stimulates collagen, fades pigmentation, unclogs pores, and reduces fine lines. The gold standard OTC anti-aging ingredient.', benefits:['Anti-aging','Acne','Brightening','Texture','Pores'], use:'PM only · start 2×/week · build slowly · must use SPF · purging normal in first 4–8 weeks', skinFor:'Normal · Combination · Oily · Mild dry', avoid:'Pregnancy · Breastfeeding · Active eczema or rosacea · Sensitive skin (start with retinaldehyde)' },
+    { name:'Retinaldehyde (Retinal)', aka:'Retinaldehyde · 1 step from retinoic acid', cat:'Retinoid', what:'Closest OTC retinoid to prescription tretinoin — converts directly to retinoic acid in just one step. 10–11x more potent than retinol with less irritation and faster results. Also has antibacterial properties.', benefits:['Anti-aging','Acne','Texture','Collagen'], use:'PM only · start 2×/week · use with barrier support', skinFor:'All types tolerating retinoids · better tolerated than retinol', avoid:'Pregnancy · Breastfeeding · Severe rosacea during active flares' },
+    { name:'Tretinoin (Retinoic Acid)', aka:'Retin-A · Rx only in most countries', cat:'Retinoid', what:'Prescription-strength retinoid that is directly active — no conversion needed. The most clinically validated topical ingredient for anti-aging, acne, and pigmentation. Gold standard after 50+ years of research.', benefits:['Anti-aging','Acne','Brightening','Collagen','Texture'], use:'PM only · 0.025% start · full effects take 3–6 months · mandatory SPF · Rx required', skinFor:'All types with dermatologist guidance', avoid:'Pregnancy · Breastfeeding · Without SPF protocol' },
+    { name:'Adapalene', aka:'Differin · 3rd gen synthetic retinoid', cat:'Retinoid', what:'Third-generation synthetic retinoid. FDA-approved OTC (0.1%) for acne. Binds specific retinoid receptors with fewer side effects than tretinoin. Excellent for acne, pores, and early anti-aging.', benefits:['Acne','Pores','Texture','Anti-aging'], use:'PM only · daily (gentler than tretinoin) · with moisturizer sandwich if needed', skinFor:'Oily · Acne-prone · Combination', avoid:'Pregnancy · Breastfeeding' },
+    { name:'Bakuchiol', aka:'Retinol alternative · plant-derived', cat:'Retinoid', what:'Plant compound from Babchi seeds that activates the same retinoid receptors as retinol with significantly less irritation. Clinical studies show comparable results to 0.5% retinol with fewer side effects.', benefits:['Anti-aging','Brightening','Acne','Texture'], use:'AM or PM · safe during day · can use daily · suitable for sensitive skin', skinFor:'All skin types · Sensitive · Pregnant (plant-derived, not a true vitamin A)', avoid:'Generally very well tolerated — limited long-term data vs. true retinoids' },
+    { name:'Granactive Retinoid', aka:'Hydroxypinacolone Retinoate · HPR', cat:'Retinoid', what:'Novel retinoid ester that binds retinoid receptors directly without conversion. Strong results with very low irritation potential. Popular in sensitive-skin-friendly retinoid products.', benefits:['Anti-aging','Texture','Brightening'], use:'PM · can use 3–5×/week · well tolerated', skinFor:'All types · Sensitive · Rosacea-prone', avoid:'Pregnancy · Breastfeeding' },
+
+    // HYDRATORS
+    { name:'Hyaluronic Acid (HA)', aka:'Sodium hyaluronate · multi-weight HA', cat:'Hydrator', what:'A polysaccharide naturally found in skin that can hold 1000x its weight in water. Multi-weight formulas provide both surface plumping (high MW) and deep hydration (low MW). Essential for all skin types.', benefits:['Hydration','Fine lines','Plumping'], use:'AM + PM · apply to damp skin for best results · seal with moisturizer', skinFor:'All skin types', avoid:'In very dry climates apply over a serum or mist face first — can draw moisture from skin if air is dry' },
+    { name:'Polyglutamic Acid (PGA)', aka:'Fermented soy derived · next-gen humectant', cat:'Hydrator', what:'Film-forming humectant 4× more hydrating than hyaluronic acid. Creates a moisture-locking lattice on the skin surface, reducing trans-epidermal water loss and visibly plumping fine lines.', benefits:['Hydration','Fine lines','Barrier support'], use:'AM or PM · layer under moisturizer · seal with occlusive', skinFor:'All skin types · Dry · Dehydrated', avoid:'No significant contraindications' },
+    { name:'Glycerin', aka:'Glycerol · humectant', cat:'Hydrator', what:'One of the most clinically proven and universally used humectants. Draws moisture into skin, improves barrier function, and enhances the penetration of other actives. Cheap, effective, and safe for all.', benefits:['Hydration','Barrier'], use:'AM + PM · foundation of most moisturizers and serums', skinFor:'All skin types', avoid:'Very high concentrations alone can feel sticky — best as part of a formula' },
+    { name:'Aloe Vera', aka:'Aloe barbadensis · Acemannan', cat:'Hydrator', what:'Multi-functional botanical with humectant, soothing, anti-inflammatory, and light antimicrobial properties. Acemannan polysaccharide provides hydration; salicylates provide anti-inflammatory action.', benefits:['Hydration','Soothing','Minor acne'], use:'AM or PM · daily · as toner, serum, or gel moisturizer', skinFor:'All types · Oily · Sensitive · Sunburned', avoid:'Latex allergy (rare cross-reactivity)' },
+    { name:'Urea', aka:'Carbamide', cat:'Hydrator', what:'Naturally found in skin\'s NMF (Natural Moisturizing Factor). Dual action: humectant at low % (2–10%) and keratolytic (exfoliating) at high % (20–40%). Dramatically improves rough, dry, thickened skin.', benefits:['Hydration','Texture','Exfoliation (high %)'], use:'AM or PM · daily · 5–10% for face hydration · 20–40% for rough heels/keratosis', skinFor:'Dry · Very dry · Keratosis pilaris · Eczema', avoid:'Broken skin · Active open wounds' },
+    { name:'Panthenol (Vitamin B5)', aka:'Provitamin B5 · Dexpanthenol', cat:'Hydrator', what:'Converts to pantothenic acid in skin, supporting the skin barrier and accelerating wound healing. Humectant that also has anti-inflammatory properties. Extremely well tolerated.', benefits:['Hydration','Barrier','Healing'], use:'AM + PM · daily · safe with all actives', skinFor:'All skin types · Sensitive · Post-procedure', avoid:'No known contraindications' },
+    { name:'Sodium PCA', aka:'PCA · Pyrrolidone carboxylic acid', cat:'Hydrator', what:'Component of the skin\'s natural moisturizing factor. Highly effective humectant — holds moisture better than glycerin alone. Helps skin retain hydration throughout the day.', benefits:['Hydration','NMF support'], use:'AM or PM · daily', skinFor:'All skin types', avoid:'No known contraindications' },
+    { name:'Beta-Glucan', aka:'Oat-derived polysaccharide', cat:'Hydrator', what:'Derived from oats. Soothes and hydrates while stimulating the immune response for wound healing. Clinical evidence for reducing fine lines and calming sensitive, reactive skin.', benefits:['Hydration','Soothing','Wound healing'], use:'AM or PM · suitable daily', skinFor:'All types · Sensitive · Post-procedure', avoid:'Oat allergy (rare)' },
+
+    // BRIGHTENERS
+    { name:'Alpha Arbutin', aka:'α-Arbutin · Hydroquinone precursor', cat:'Brightener', what:'Slow-release form of hydroquinone that inhibits tyrosinase to reduce melanin production. More stable and less irritating than beta-arbutin or hydroquinone. One of the safest brighteners for long-term use.', benefits:['Brightening','Hyperpigmentation','PIH'], use:'AM or PM · daily · pairs well with Vitamin C and niacinamide', skinFor:'All skin types', avoid:'High concentrations may convert to hydroquinone in high-pH environments — use at recommended %' },
+    { name:'Kojic Acid', aka:'Kojic dipalmitate · fungal derivative', cat:'Brightener', what:'Chelates copper ions needed for tyrosinase activity, blocking melanin synthesis. Derived from fungi during fermentation of sake and soy. Brightens and fades dark spots with 4–8 weeks of use.', benefits:['Brightening','Hyperpigmentation'], use:'PM preferred · 1–2% concentration · can use daily', skinFor:'Normal · Combination · Darker skin tones', avoid:'Can cause contact dermatitis in some people — patch test · Sensitive skin (start slowly)' },
+    { name:'Tranexamic Acid', aka:'TXA', cat:'Brightener', what:'Disrupts UV-triggered melanin signalling at multiple points in the pathway. Particularly effective for melasma and post-inflammatory hyperpigmentation. Also anti-inflammatory — ideal for acne-caused dark spots.', benefits:['Brightening','Melasma','PIH','Anti-inflammatory'], use:'AM or PM · daily · 2–5% topical concentrations', skinFor:'All skin types · Sensitive · Post-acne', avoid:'Few topical contraindications at standard %' },
+    { name:'Hydroquinone', aka:'HQ · prescription in many countries', cat:'Brightener', what:'The most potent OTC (2%) or prescription (4–8%) tyrosinase inhibitor available. Highly effective for melasma and stubborn hyperpigmentation. Requires cycling (on/off) and medical supervision at high %.', benefits:['Brightening','Melasma','Dark spots'], use:'PM · 2% OTC; 4%+ Rx · cycle on for 3 months then take break · mandatory SPF', skinFor:'Most skin types with dermatologist guidance', avoid:'Pregnancy · Prolonged use without cycling (ochronosis risk) · Sensitive skin without monitoring' },
+    { name:'Licorice Root Extract', aka:'Glabridin · Glycyrrhiza glabra', cat:'Brightener', what:'Contains glabridin, which inhibits tyrosinase and reduces UV-induced hyperpigmentation. Also anti-inflammatory — calms redness while brightening. Particularly gentle and suitable for sensitive skin.', benefits:['Brightening','Soothing','Redness'], use:'AM or PM · daily · as serum or in moisturizer', skinFor:'All types · Sensitive · Redness-prone', avoid:'Rare licorice allergy' },
+    { name:'Bearberry Extract', aka:'Uva ursi · contains arbutin', cat:'Brightener', what:'Plant extract naturally containing arbutin and other phenolic compounds. Inhibits melanin synthesis. Gentler than synthetic arbutin; often used in clean beauty formulations.', benefits:['Brightening','Antioxidant'], use:'AM or PM · daily use in serums and creams', skinFor:'All skin types', avoid:'No significant contraindications' },
+    { name:'Glutathione', aka:'GSH · master antioxidant', cat:'Brightener', what:'The body\'s master antioxidant that also switches melanin production from dark eumelanin to lighter phaeomelanin. Topical efficacy is debated; oral supplementation shows stronger brightening evidence.', benefits:['Brightening','Antioxidant'], use:'AM or PM · evidence stronger for oral than topical', skinFor:'All skin types', avoid:'No known topical contraindications' },
+
+    // PEPTIDES
+    { name:'Matrixyl 3000', aka:'Palmitoyl Tripeptide-1 + Tetrapeptide-7', cat:'Peptide', what:'Best-studied anti-aging peptide complex. Signals fibroblasts to produce new collagen and hyaluronic acid in the dermis. Clinical studies show significant reduction in wrinkle depth and improvement in skin firmness after 8 weeks.', benefits:['Anti-aging','Collagen','Fine lines','Firmness'], use:'AM or PM · daily · as serum or in moisturizer', skinFor:'All skin types', avoid:'No known contraindications' },
+    { name:'Argireline', aka:'Acetyl Hexapeptide-3/8 · "topical Botox"', cat:'Peptide', what:'Inhibits neurotransmitter release at the neuromuscular junction, relaxing facial muscle contractions that cause dynamic expression lines (forehead, crow\'s feet, smile lines). Best for expression-caused lines.', benefits:['Expression lines','Fine lines'], use:'PM or AM · target areas of expression (forehead, eye area)', skinFor:'All skin types', avoid:'Avoid overuse on forehead — some report temporary heavy feeling with very high % products' },
+    { name:'Copper Peptides (GHK-Cu)', aka:'Glycyl-L-histidyl-L-lysine copper', cat:'Peptide', what:'Unique peptide-copper complex that stimulates collagen, elastin, and glycosaminoglycan synthesis. Also remodels scar tissue and has wound-healing properties. Can visibly improve skin density and firmness.', benefits:['Anti-aging','Collagen','Wound healing','Firmness'], use:'PM · avoid mixing with Vitamin C or AHAs in same routine step', skinFor:'All skin types', avoid:'Do not combine with retinoids or Vitamin C in same step — antagonistic reactions possible' },
+    { name:'Palmitoyl Pentapeptide-4 (Matrixyl)', aka:'Original Matrixyl · Pal-KTTKS', cat:'Peptide', what:'Original Matrixyl peptide. Mimics fragments of collagen, signalling skin to produce more. Reduces fine lines and improves skin elasticity in multiple clinical trials. The most-used peptide in skincare.', benefits:['Anti-aging','Collagen','Fine lines'], use:'AM or PM · daily', skinFor:'All skin types', avoid:'No known contraindications' },
+    { name:'Hexapeptide-11', aka:'Functional peptide', cat:'Peptide', what:'Supports skin elasticity and smoothness. Works synergistically with other peptides and hyaluronic acid. Found in many luxury anti-aging serums.', benefits:['Firmness','Anti-aging'], use:'AM or PM', skinFor:'All skin types', avoid:'No known contraindications' },
+    { name:'Leuphasyl', aka:'Tripeptide-3', cat:'Peptide', what:'Works synergistically with Argireline to relax expression lines. Often combined with other neuropeptides for enhanced anti-wrinkle effect.', benefits:['Expression lines','Fine lines'], use:'PM · targeted treatment', skinFor:'All skin types', avoid:'No known contraindications' },
+
+    // BARRIER
+    { name:'Ceramides', aka:'Ceramide NP, AP, EOP, NS, AS · skin lipids', cat:'Barrier', what:'Lipids that make up 50% of the outer skin barrier (stratum corneum). They hold skin cells together, prevent trans-epidermal water loss, and protect against irritants. Decline with age, eczema, and harsh cleansing.', benefits:['Barrier repair','Hydration','Anti-aging'], use:'AM + PM · daily in moisturizers · especially important in winter', skinFor:'All skin types · Eczema · Dry · Aging', avoid:'No contraindications' },
+    { name:'Cholesterol (topical)', aka:'Skin lipid · barrier component', cat:'Barrier', what:'Works alongside ceramides and fatty acids (the "holy trinity" of barrier repair) to fully restore the skin\'s lipid lamellae structure. Cholesterol-containing moisturizers heal compromised barriers faster.', benefits:['Barrier repair'], use:'PM · in combination with ceramides and fatty acids', skinFor:'Compromised barrier · Eczema · Dry · Sensitive', avoid:'No contraindications at cosmetic concentrations' },
+    { name:'Fatty Acids (Linoleic, Oleic)', aka:'Omega-6 · Omega-9 · Essential fatty acids', cat:'Barrier', what:'Linoleic acid (omega-6) is skin-identical and deficient in acne-prone skin. Restores barrier, reduces inflammation, and is comedolytic. Oleic acid is more occlusive and better for dry skin.', benefits:['Barrier repair','Hydration','Acne (linoleic)'], use:'PM · in facial oils and rich moisturizers', skinFor:'Linoleic: Acne-prone · Oily. Oleic: Dry · Aging', avoid:'Oleic acid (sunflower, coconut) can worsen acne in high amounts' },
+    { name:'Squalane', aka:'Plant-derived · from olive or sugarcane', cat:'Barrier', what:'Skin-identical emollient that mimics our own sebum. Deeply moisturizing without clogging pores. Stabilizes the skin barrier, seals in all water-based actives, and softens fine lines. One of the most universally tolerated facial oils.', benefits:['Hydration','Barrier','Fine lines'], use:'PM or AM · last step before SPF · safe daily use', skinFor:'All skin types including acne-prone', avoid:'Squalene (unsaturated form, not squalane) can oxidize and clog pores — check the spelling' },
+    { name:'Allantoin', aka:'Comfrey root extract · Symphytum', cat:'Barrier', what:'Promotes skin cell proliferation and wound healing. Soothes irritated skin, softens rough texture (keratolytic at higher %), and supports barrier recovery. A gentle, effective multi-tasker.', benefits:['Soothing','Barrier','Healing','Texture'], use:'AM + PM · daily · safe for all', skinFor:'All skin types · Sensitive · Post-procedure', avoid:'No contraindications' },
+    { name:'Oat Extract (Colloidal Oatmeal)', aka:'Avena sativa · Colloidal oatmeal', cat:'Barrier', what:'FDA-recognized skin protectant. Contains beta-glucan, avenanthramides, and lipids that soothe itch, reduce inflammation, and support barrier function. Clinically proven for eczema and sensitive skin.', benefits:['Soothing','Barrier','Itch relief'], use:'AM or PM · safe daily · in cleansers, creams, balms', skinFor:'Sensitive · Eczema · Dry · Rosacea', avoid:'Oat allergy (rare)' },
+
+    // SOOTHING
+    { name:'Centella Asiatica', aka:'Cica · Gotu kola · Madecassoside · Asiaticoside', cat:'Soothing', what:'Medicinal herb with powerful wound-healing and anti-inflammatory properties. Stimulates collagen production, calms redness, soothes irritation, and helps repair damaged skin barrier. A K-beauty staple.', benefits:['Soothing','Collagen','Barrier','Wound healing'], use:'AM + PM · daily · safe for all', skinFor:'All types · Sensitive · Rosacea · Post-acne', avoid:'No known contraindications' },
+    { name:'Madecassoside', aka:'Centella purified fraction', cat:'Soothing', what:'Most potent fraction of Centella asiatica. Clinical evidence for reducing redness, accelerating skin repair, and calming inflamed acne lesions. More effective than whole plant extract for targeted soothing.', benefits:['Soothing','Redness','Repair'], use:'AM + PM · daily', skinFor:'Sensitive · Rosacea · Post-procedure · Acne', avoid:'No known contraindications' },
+    { name:'Bisabolol', aka:'Alpha-bisabolol · chamomile derived', cat:'Soothing', what:'Derived from chamomile. Reduces skin redness and irritation, enhances penetration of other ingredients, and has mild antibacterial and anti-fungal properties. A gentle workhorse soothing ingredient.', benefits:['Soothing','Redness','Penetration enhancer'], use:'AM + PM · daily in moisturizers, serums', skinFor:'All types · Sensitive · Rosacea', avoid:'Chamomile allergy (rare)' },
+    { name:'Avenanthramides', aka:'Oat phenolics · Avena sativa', cat:'Soothing', what:'Unique anti-inflammatory phenolics found only in oats. Inhibit histamine-like responses that cause itch and redness. More potent anti-inflammatory than many topical steroids in vitro.', benefits:['Soothing','Itch relief','Redness'], use:'AM + PM · safe daily', skinFor:'Sensitive · Eczema · Atopic skin', avoid:'Oat allergy (rare)' },
+    { name:'Zinc Oxide', aka:'Non-nano ZnO · mineral SPF', cat:'Soothing', what:'Mineral UV filter that physically reflects UV rays. Also anti-inflammatory, astringent, and antibacterial — ideal for acne-prone and sensitive skin. The gentlest SPF filter with fewest sensitization concerns.', benefits:['SPF','Anti-inflammatory','Acne','Sensitive skin'], use:'AM · last step before makeup', skinFor:'Sensitive · Acne-prone · Rosacea · Children', avoid:'Very high concentrations leave white cast on darker skin tones — choose nano-free if concerned' },
+    { name:'Niacinamide', aka:'Vitamin B3 (listed here also as soothing)', cat:'Soothing', what:'See Antioxidant section. Notably also reduces redness and is one of the most soothing actives available for inflamed, reactive skin.', benefits:['Redness','Oil control','Barrier','Brightening'], use:'AM + PM · daily', skinFor:'All skin types', avoid:'Very high % can cause temporary flush' },
+
+    // OIL CONTROL
+    { name:'Zinc PCA', aka:'Zinc L-pyrrolidone carboxylate', cat:'Oil Control', what:'Zinc salt of PCA that directly inhibits sebaceous gland activity at the source. Reduces sebum production, minimizes pores, and has mild antibacterial activity. Best in toners and light serums for oily skin.', benefits:['Oil control','Pores','Acne'], use:'AM or PM · daily', skinFor:'Oily · Combination · Acne-prone', avoid:'Dry skin (may over-reduce sebum needed for barrier)' },
+    { name:'Niacinamide (Oil Control)', aka:'Vitamin B3', cat:'Oil Control', what:'Clinically reduces sebum production after 4 weeks. Also reduces shine without stripping — it regulates oil production rather than simply absorbing it. See full entry under Antioxidant section.', benefits:['Oil control','Pores','Brightening'], use:'AM + PM · daily', skinFor:'Oily · Combination', avoid:'No significant concerns' },
+    { name:'Clay (Kaolin, Bentonite)', aka:'White clay · Fuller\'s earth', cat:'Oil Control', what:'Negatively charged clay minerals that absorb sebum, draw out impurities from pores, and have mild antibacterial properties. Best as a weekly mask rather than daily (avoid over-drying).', benefits:['Oil control','Pores','Deep cleansing'], use:'Weekly mask · 1–2× per week · rinse fully · follow with moisturizer', skinFor:'Oily · Combination · Congested', avoid:'Daily use (over-strips) · Dry or sensitive skin without moisturizing follow-up' },
+    { name:'Charcoal (Activated)', aka:'Carbon · activated charcoal', cat:'Oil Control', what:'Highly porous activated carbon that adsorbs sebum, impurities, and environmental toxins from the skin surface and upper pore. Best as a mask or cleanser ingredient for deep cleansing.', benefits:['Deep cleansing','Oil control','Pores'], use:'Weekly mask or cleanser · follow with hydration', skinFor:'Oily · Congested · T-zone focus', avoid:'Daily use (too drying) · Dry skin' },
+    { name:'Sulfur', aka:'Elemental sulfur · natural mineral', cat:'Oil Control', what:'One of the oldest acne treatments. Keratolytic (unclogs pores), antibacterial against P. acnes, and reduces sebum. Less irritating than benzoyl peroxide for sensitive acne-prone skin.', benefits:['Acne','Oil control','Exfoliation'], use:'PM · spot treatment or wash · distinctive smell', skinFor:'Oily · Acne-prone · Rosacea (Demodex)', avoid:'Sulfa drug allergy · Strong odor may be off-putting' },
+
+    // SPF FILTERS
+    { name:'Titanium Dioxide', aka:'TiO2 · mineral filter', cat:'SPF', what:'Mineral UV filter that reflects/scatters UVB and short UVA rays. Very well tolerated — no sensitization concerns. Often combined with zinc oxide for full-spectrum protection. Can leave white cast at high %.', benefits:['UVB protection','UVA short-range'], use:'AM · last step · reapply every 2 hours outdoors', skinFor:'All types · Sensitive · Children', avoid:'Very dark skin tones may experience white cast with high % non-tinted formulas' },
+    { name:'Avobenzone', aka:'Butyl methoxydibenzoylmethane · Parsol 1789', cat:'SPF', what:'Chemical UVA filter that absorbs long-wave UVA radiation. The only FDA-approved chemical filter for broad UVA protection. Unstable alone — must be combined with stabilizers (octocrylene, Tinosorb) to prevent breakdown.', benefits:['UVA protection'], use:'AM · in combination formulas', skinFor:'Most skin types', avoid:'Can degrade without stabilizer · Some sensitivity reports' },
+    { name:'Octinoxate (Octylmethoxycinnamate)', aka:'OMC · Ethylhexyl Methoxycinnamate', cat:'SPF', what:'Chemical UVB absorber. One of the most widely used SPF ingredients. Lightweight, easy-to-formulate. Banned in some reef-safe regulations. Some estrogenic activity in studies.', benefits:['UVB protection'], use:'AM · in combination with UVA filters', skinFor:'Most skin types', avoid:'Reef-safe/ocean-friendly concerns · Those sensitive to chemical filters' },
+    { name:'Tinosorb S (Bemotrizinol)', aka:'BEMT · next-gen filter', cat:'SPF', what:'Next-generation broad-spectrum filter available in Europe, Asia, Australia (not US FDA approved yet). Protects against full UVA and UVB spectrum, photostable, and stabilizes avobenzone. Considered best-in-class.', benefits:['Full spectrum UV','Photostable','UVA/UVB'], use:'AM · common in European/Australian formulas', skinFor:'All skin types', avoid:'Not available in US FDA-approved formulations (yet)' },
+    { name:'Mexoryl SX & XL', aka:'Ecamsule · L\'Oréal filters', cat:'SPF', what:'Proprietary La Roche-Posay/L\'Oréal UVA filters. Mexoryl SX covers short UVA; Mexoryl XL covers long UVA and is photostable. Together with other filters provide excellent full-spectrum coverage.', benefits:['UVA short/long','Photostable'], use:'AM · found in La Roche-Posay Anthelios range', skinFor:'All skin types', avoid:'Not widely available outside L\'Oréal group brands' },
+    { name:'Octisalate', aka:'Ethylhexyl Salicylate', cat:'SPF', what:'Chemical UVB absorber. Lightweight and water-resistant, often used in combination to enhance other filters and improve spreadability of sunscreen formulas.', benefits:['UVB protection','Lightweight feel'], use:'AM · always in combination formulas', skinFor:'Most skin types', avoid:'Aspirin/salicylate sensitivity · Can cause sensitization in rare cases' },
+
+    // FACIAL OILS
+    { name:'Rosehip Seed Oil', aka:'Rosa canina · Rosa rubiginosa', cat:'Oil', what:'Rich in linoleic acid (omega-6), tretinoin precursors (trans-retinoic acid), and vitamins C and E. Reduces PIH, fades scars, brightens dull skin, and improves texture. Non-comedogenic when cold-pressed.', benefits:['Brightening','Scars','Anti-aging','Barrier'], use:'PM · last step · few drops patted in', skinFor:'Normal · Dry · Aging · Post-acne', avoid:'Oxidizes quickly — store in fridge · Poor-quality oil can be comedogenic' },
+    { name:'Jojoba Oil', aka:'Simmondsia chinensis · technically a wax ester', cat:'Oil', what:'Technically a liquid wax that closely mimics human sebum. Non-comedogenic, deeply hydrating, and anti-inflammatory. Excellent carrier oil and facial moisturizer. Suitable even for oily/acne-prone skin.', benefits:['Hydration','Barrier','Oil balancing'], use:'AM or PM · a few drops · can use as cleanser or moisturizer', skinFor:'All skin types including oily', avoid:'No significant contraindications — one of the most tolerated oils' },
+    { name:'Marula Oil', aka:'Sclerocarya birrea kernel oil', cat:'Oil', what:'Rich in oleic acid (omega-9) and antioxidants. Deeply nourishing for dry and mature skin. Absorbs quickly. Contains lupeol (anti-inflammatory) and phenolic compounds (antioxidant).', benefits:['Hydration','Anti-aging','Antioxidant'], use:'PM · a few drops · last step', skinFor:'Dry · Mature · Normal', avoid:'Oily/acne-prone (high oleic content can clog pores)' },
+    { name:'Sea Buckthorn Oil', aka:'Hippophae rhamnoides', cat:'Oil', what:'Exceptional concentration of vitamins C, E, K, carotenoids, and omega-3/6/7/9 fatty acids. Vivid orange color from carotenoids. Regenerates skin cells, brightens, and supports wound healing.', benefits:['Brightening','Anti-aging','Healing','Antioxidant'], use:'PM · dilute with another oil (strong color) · 1–2 drops', skinFor:'Dry · Damaged · Aging · Dull', avoid:'Use diluted — undiluted can stain skin/fabrics orange · Oily skin (rich oil)' },
+    { name:'Argan Oil', aka:'Moroccan oil · Argania spinosa', cat:'Oil', what:'Balanced ratio of oleic and linoleic fatty acids. Rich in vitamin E and squalene. Non-greasy, fast-absorbing. Improves skin elasticity and hydration. A versatile, universally liked facial oil.', benefits:['Hydration','Barrier','Anti-aging'], use:'AM or PM · a few drops', skinFor:'All skin types · Particularly normal to dry', avoid:'Very oily skin may prefer oils with higher linoleic content' },
+    { name:'Bakuchiol Oil', aka:'Psoralea corylifolia seed', cat:'Oil', what:'Oil form of bakuchiol delivering retinol-like benefits with omega-6 and omega-9 fatty acids. Nourishing carrier for the active bakuchiol compound. Suitable for daytime use unlike retinoids.', benefits:['Anti-aging','Brightening','Hydration'], use:'AM or PM · daily · safe in daylight', skinFor:'All skin types · Sensitive', avoid:'No significant contraindications' },
+    { name:'Facial Oil Blends', aka:'Multi-oil formulas', cat:'Oil', what:'Combination oils often balance linoleic (oily/acne-prone benefit) with oleic (dry skin benefit) acids. The best formulations include antioxidant protection to prevent oil oxidation on skin.', benefits:['Customizable','Hydration','Barrier'], use:'PM usually · last step · a few drops', skinFor:'Depends on formulation', avoid:'Check for oxidation-prone unsaturated oils without antioxidant stabilizers' },
+  ];
+
+  let currentCat = 'all';
+  let currentSearch = '';
+
+  function getFilteredIngs() {
+    return INGS.filter(ing => {
+      const catMatch = currentCat === 'all' || ing.cat === currentCat;
+      const q = currentSearch.toLowerCase();
+      const textMatch = !q || ing.name.toLowerCase().includes(q) || (ing.aka||'').toLowerCase().includes(q) || ing.what.toLowerCase().includes(q) || ing.benefits.join(' ').toLowerCase().includes(q);
+      return catMatch && textMatch;
+    });
+  }
+
+  function renderEnc() {
+    const filtered = getFilteredIngs();
+    document.getElementById('enc-count').textContent = `Showing ${filtered.length} of ${INGS.length} ingredients`;
+    const grid = document.getElementById('enc-grid');
+    if (!filtered.length) { grid.innerHTML = '<p style="color:var(--text-soft);text-align:center;padding:3rem;">No ingredients found — try a different search or filter.</p>'; return; }
+    grid.innerHTML = filtered.map(ing => {
+      const catClass = 'c-' + ing.cat.replace(' ','-');
+      return `<div class="enc-card">
+        <div class="enc-top">
+          <div>
+            <div class="enc-name">${ing.name}</div>
+            ${ing.aka ? `<div class="enc-aka">${ing.aka}</div>` : ''}
+          </div>
+          <span class="enc-cat ${catClass}">${ing.cat}</span>
+        </div>
+        <div class="enc-what">${ing.what}</div>
+        <div class="enc-meta">
+          ${ing.benefits.map(b => `<span class="enc-tag">${b}</span>`).join('')}
+        </div>
+        <div class="enc-tip"><span class="enc-tip-label">How to use</span>${ing.use}</div>
+        <div class="enc-tip"><span class="enc-tip-label">Best for</span>${ing.skinFor}</div>
+        ${ing.avoid ? `<div class="enc-tip"><span class="enc-tip-label">Caution</span>${ing.avoid}</div>` : ''}
+      </div>`;
+    }).join('');
+  }
+
+  function filterEnc(el, cat) {
+    document.querySelectorAll('.enc-filter').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    currentCat = cat;
+    renderEnc();
+  }
+
+  function searchEnc(val) {
+    currentSearch = val;
+    renderEnc();
+  }
+
+  renderEnc();
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
